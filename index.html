@@ -104,6 +104,13 @@ ul{padding-left:24px}li{margin:6px 0}
 .chk div{font-size:16px;line-height:1.5;padding-left:28px;position:relative}
 .chk div::before{content:'✓';position:absolute;left:0;color:var(--blue);font-weight:800}
 .chk b{color:var(--navy)}
+.kt-photo{width:184px;height:138px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:62px;background:radial-gradient(circle at 30% 28%,#fff4e0 0%,#ffce8a 38%,#f59b53 66%,#d9542c 100%);box-shadow:inset 0 0 0 1px rgba(0,0,0,.06);position:relative}
+.kt-photo::after{content:'12:47';position:absolute;right:7px;bottom:6px;font-size:10px;color:rgba(255,255,255,.9);text-shadow:0 1px 2px rgba(0,0,0,.4)}
+.ptpanel{display:flex;flex-direction:column;gap:9px;max-width:330px;align-self:center}
+.ptpanel .lead{font-size:15px;font-weight:700;color:var(--navy)}
+.ptlist{display:flex;flex-direction:column;gap:8px}
+.ptlist .it{font-size:14px;line-height:1.4;padding:9px 13px;background:var(--tint);border-radius:10px;border-left:3px solid var(--blue)}
+.ptlist .it b{color:var(--blue)}
 </style>
 </head>
 <body>
@@ -394,9 +401,29 @@ ul{padding-left:24px}li{margin:6px 0}
 <section class="slide">
   <p class="kicker">사진·미디어로 대화하기</p>
   <h2 class="head">사진 한 장 = 얘깃거리 열 개</h2>
-  <p class="big">할 말이 없으면 사진을 꺼내라.</p>
-  <p style="margin-top:10px">음식 사진 하나에도 — 뭘 시켰는지 · 한입 먹은 흔적 · 빠진 것 · "나도 한 입 보내줘요"</p>
-  <div class="box key"><span class="lbl">핵심</span>관찰력이 곧 대화량이다. 사진·콘텐츠는 둘 다 보는 '공동의 화제'.</div>
+  <div class="ktc">
+    <div class="kt">
+      <div class="kt-head">‹ 민지</div>
+      <div class="kt-body">
+        <div class="kt-row kt-her"><div class="kt-av">🙂</div><div class="kt-wrap"><div class="kt-photo">🍲</div></div></div>
+        <div class="kt-row kt-her"><div class="kt-av" style="visibility:hidden"></div><div class="kt-wrap"><div class="kt-msg">오늘 점심 마라탕 ㅋㅋ</div></div></div>
+        <div class="kt-row r kt-me"><div class="kt-wrap"><div class="kt-msg">헐 비주얼 미쳤는데 ㅋㅋ 거기 어디예요?</div></div></div>
+        <div class="kt-row r kt-me"><div class="kt-wrap"><div class="kt-msg">근데 이걸 혼자 다 드신 거예요?? 잘 드시네 ㅋㅋ</div></div></div>
+        <div class="kt-row kt-her"><div class="kt-av">🙂</div><div class="kt-wrap"><div class="kt-msg">ㅋㅋㅋ 제가 좀 잘 먹어요</div></div></div>
+        <div class="kt-row r kt-me"><div class="kt-wrap"><div class="kt-msg">그럼 담에 마라탕 대결 ㄱㄱ 저도 만만치 않은데</div></div></div>
+      </div>
+    </div>
+    <div class="ptpanel">
+      <p class="lead">이 사진 한 장에서 →</p>
+      <div class="ptlist">
+        <div class="it"><b>메뉴</b> "거기 어디예요?" (맛집 정보)</div>
+        <div class="it"><b>양</b> "혼자 이걸 다?" (놀리기)</div>
+        <div class="it"><b>취향</b> "맵찔이세요?" (성향 파기)</div>
+        <div class="it"><b>만남</b> "담에 같이 ㄱㄱ" (떡밥)</div>
+      </div>
+      <p class="muted" style="font-size:13px">질문 폭격이 아니다. <b>관찰 → 가볍게</b>, 끝은 만남으로.</p>
+    </div>
+  </div>
 </section>
 
 <!-- 16 PART 2 -->
