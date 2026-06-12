@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>답장의 기술 — 강의 슬라이드</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
+<style>
+:root{--blue:#2563eb;--navy:#1e3a8a;--purple:#7c3aed;--red:#dc2626;--tint:#f1f5f9;--ink:#1a1a1a;--muted:#6b7280;--line:#e5e7eb}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:Pretendard,sans-serif;background:#111;color:var(--ink);overflow:hidden}
+.serif{font-family:'Noto Serif KR',serif}
+.stage{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
+#deck{position:relative;width:1280px;height:720px;flex:none}
+.slide{position:absolute;inset:0;width:1280px;height:720px;background:#fff;display:none;flex-direction:column;justify-content:center;padding:64px 88px;box-shadow:0 20px 60px rgba(0,0,0,.4)}
+.slide.active{display:flex}
+.kicker{color:var(--blue);font-weight:800;font-size:18px;letter-spacing:1px;margin-bottom:12px}
+h2.head{font-size:46px;font-weight:800;line-height:1.2;margin-bottom:28px}
+h3.sub{font-size:26px;font-weight:700;color:var(--navy);margin:18px 0 10px}
+p,li{font-size:21px;line-height:1.7;color:#333}
+.muted{color:var(--muted)}
+.big{font-size:30px;line-height:1.6}
+.tag{display:inline-block;background:var(--blue);color:#fff;padding:6px 16px;border-radius:6px;font-size:16px;font-weight:800;letter-spacing:3px}
+.chat{background:#f8fafc;border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin:8px 0;display:flex;flex-direction:column;gap:8px}
+.bubble{max-width:74%;padding:11px 17px;border-radius:16px;font-size:19px;width:fit-content}
+.me{background:var(--blue);color:#fff;align-self:flex-end}
+.her{background:var(--tint);color:var(--ink);border:1px solid var(--line);align-self:flex-start}
+.box{border-radius:10px;padding:16px 22px;margin:10px 0;font-size:20px;line-height:1.6}
+.box .lbl{font-weight:800;font-size:15px;display:block;margin-bottom:6px}
+.key{background:var(--tint);border-left:4px solid var(--blue)}
+.psych{background:#f5f3ff;border-left:4px solid var(--purple)}.psych .lbl{color:var(--purple)}
+.bad{background:#fef2f2;border-left:4px solid var(--red)}.bad .lbl{color:var(--red)}
+.good{background:#eff6ff;border-left:4px solid var(--blue)}.good .lbl{color:var(--blue)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.flow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:16px 0}
+.step{background:var(--tint);color:var(--navy);font-weight:700;padding:12px 18px;border-radius:10px;font-size:19px}
+.arr{color:var(--blue);font-weight:800;font-size:22px}
+table{border-collapse:collapse;width:100%;margin-top:12px;font-size:18px}
+th{background:var(--navy);color:#fff;padding:10px 14px;text-align:left}
+td{padding:9px 14px;border-bottom:1px solid var(--line)}
+ul{padding-left:24px}li{margin:6px 0}
+.center{align-items:center;text-align:center}
+.nav{position:fixed;bottom:18px;right:28px;color:#888;font-size:15px;z-index:10;font-weight:600}
+.hint{position:fixed;bottom:18px;left:28px;color:#555;font-size:13px;z-index:10}
+.cover-title{font-size:80px;font-weight:900}
+.divider-title{font-size:60px;font-weight:900}
+/* 인스타 mockup */
+.ig{width:296px;background:#fff;border:1px solid #dbdbdb;border-radius:14px;overflow:hidden;flex:none;box-shadow:0 6px 24px rgba(0,0,0,.12)}
+.ig-head{display:flex;gap:12px;align-items:center;padding:14px 14px 8px}
+.ig-avatar{width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,#f9ce34,#ee2a7b,#6228d7);display:flex;align-items:center;justify-content:center;font-size:26px}
+.ig-id{font-size:16px;font-weight:800}
+.ig-stats{color:#888;font-size:12px;margin-top:2px}
+.ig-bio{padding:0 14px 12px;font-size:13px;line-height:1.55}
+.ig-bio b{font-weight:800}
+.ig-bio .quote{color:var(--blue)}
+.ig-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px}
+.ig-cell{aspect-ratio:1;display:flex;align-items:center;justify-content:center;font-size:34px}
+.cue{font-size:18px;line-height:1.5}
+.cue b{color:var(--blue)}
+/* 카카오톡 mockup */
+.kt{width:308px;border-radius:16px;overflow:hidden;border:1px solid #d0d0d0;box-shadow:0 6px 24px rgba(0,0,0,.14);flex:none}
+.kt-head{background:#9bb3c7;color:#16202b;font-weight:700;font-size:15px;padding:10px 14px}
+.kt-body{background:#b2c7da;padding:14px 12px;display:flex;flex-direction:column;gap:9px;min-height:280px}
+.kt-row{display:flex;gap:7px;max-width:100%}
+.kt-row.r{justify-content:flex-end}
+.kt-av{width:36px;height:36px;border-radius:13px;background:linear-gradient(135deg,#f9ce34,#ee2a7b);display:flex;align-items:center;justify-content:center;font-size:18px;flex:none}
+.kt-wrap{display:flex;flex-direction:column;gap:3px;max-width:74%}
+.kt-name{font-size:12px;color:#33414f}
+.kt-msg{padding:8px 11px;border-radius:11px;font-size:15px;line-height:1.45;width:fit-content}
+.kt-her .kt-msg{background:#fff;color:#1a1a1a}
+.kt-me .kt-msg{background:#fee500;color:#1a1a1a;margin-left:auto}
+.kt-sep{text-align:center;font-size:11px;color:#4a5a6a;margin:3px 0}
+.kt-read{font-size:10px;color:#5b6b7a;align-self:flex-end;margin-top:-1px}
+.kt3{display:flex;gap:16px;justify-content:center;align-items:flex-start;margin-top:12px}
+.kt3 .col{display:flex;flex-direction:column;gap:7px;align-items:center;width:272px}
+.kt3 .tit{font-weight:700;font-size:15px;color:var(--navy)}
+.kt3 .sit{font-size:12px;color:var(--muted);text-align:center;line-height:1.4}
+.kt3 .kt{width:272px}
+.kt3 .kt-head{font-size:12px;padding:7px 12px}
+.kt3 .kt-body{min-height:auto;padding:11px 9px;gap:6px}
+.kt3 .kt-av{width:28px;height:28px;border-radius:10px;font-size:14px}
+.kt3 .kt-msg{font-size:12.5px;padding:6px 9px;line-height:1.4}
+.kt3 .key{font-size:12px;color:var(--ink);text-align:center;line-height:1.4}
+.kt3 .key b{color:var(--blue)}
+.kt3 .strike{font-size:11.5px;color:var(--red);text-align:center;text-decoration:line-through;opacity:.75}
+.kt2{display:flex;gap:30px;justify-content:center;align-items:flex-start;margin-top:14px}
+.kt2 .col{display:flex;flex-direction:column;gap:8px;align-items:center}
+.kt2 .tit{font-weight:700;font-size:16px}
+.kt2 .col.b .tit{color:var(--red)}
+.kt2 .col.g .tit{color:var(--blue)}
+.kt2 .cap{font-size:12.5px;color:var(--muted);text-align:center;max-width:308px;line-height:1.45}
+.kt2 .cap b{color:var(--ink)}
+.ktc{display:flex;justify-content:center;align-items:flex-start;gap:22px;margin-top:14px}
+.ktc .strike{font-size:13px;color:var(--red);text-decoration:line-through;opacity:.8;align-self:center}
+.agenda{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:22px}
+.agenda .grp{background:var(--tint);border-radius:14px;padding:20px 24px}
+.agenda .ph{font-weight:800;color:var(--blue);font-size:17px;margin-bottom:12px}
+.agenda ol{margin:0;padding-left:22px;line-height:1.95}
+.agenda li{font-size:16px}
+.chk{display:grid;grid-template-columns:1fr 1fr;gap:11px 30px;margin-top:22px}
+.chk div{font-size:16px;line-height:1.5;padding-left:28px;position:relative}
+.chk div::before{content:'✓';position:absolute;left:0;color:var(--blue);font-weight:800}
+.chk b{color:var(--navy)}
+</style>
+</head>
+<body>
+<div class="stage"><div id="deck">
+
+<!-- 1 표지 -->
+<section class="slide active center">
+  <p class="serif cover-title">답장의 기술</p>
+  <div style="width:80px;height:3px;background:var(--blue);margin:28px 0"></div>
+  <p class="big muted">카톡이 막히는 남자를 위한<br>첫 톡부터 만남까지 · 20가지 상황과 100가지 실전 예시</p>
+</section>
+
+<!-- 2 개요 -->
+<section class="slide">
+  <p class="kicker">오늘 2시간, 이걸 가져갑니다</p>
+  <h2 class="head">번호는 받는데, 늘 카톡에서 막히는 당신에게</h2>
+  <div class="grid2">
+    <div class="box key"><span class="lbl">PART 1 · 대화를 여는 법</span>마인드셋 → 프로필 → 첫 톡 → 답장·읽씹 → 대화 잇기</div>
+    <div class="box good"><span class="lbl">PART 2 · 키우고 만나는 법</span>화술 → 호감 신호 → 말 놓기 → 위기 대응 → 만남</div>
+  </div>
+  <p style="margin-top:20px" class="muted">외울 게 아니라 <b>원리</b>를 이해하면, 상황이 바뀌어도 스스로 답을 만든다.</p>
+</section>
+
+<!-- 3 왜 카톡 -->
+<section class="slide">
+  <p class="kicker">문제는 당신의 매력이 아니다</p>
+  <h2 class="head">번호를 땄다는 건, 첫 관문을 통과했다는 뜻</h2>
+  <p class="big">진짜 문제는 그 다음이다.<br>번호 따는 법은 어디서든 배우는데, <b>받은 번호로 카톡을 이어가는 법</b>은 아무도 안 알려준다.</p>
+  <div class="box key" style="margin-top:24px"><span class="lbl">핵심</span>카톡은 타고난 센스가 아니라 <b>배울 수 있는 기술</b>이다. 기술에는 패턴이 있다.</div>
+</section>
+
+<!-- 3-2 목차 -->
+<section class="slide">
+  <p class="kicker">오늘의 커리큘럼</p>
+  <h2 class="head">2시간, 이 순서로 갑니다</h2>
+  <div class="agenda">
+    <div class="grp">
+      <p class="ph">PART 1 · 대화를 여는 법</p>
+      <ol>
+        <li>마인드셋 — 조급함 버리기</li>
+        <li>프로필 사진 세팅</li>
+        <li>첫 톡 — 묻히지 않게</li>
+        <li>인스타·프로필 단서 찾기</li>
+        <li>답장 늦을 때 · 읽씹 대응</li>
+        <li>대화 잇기 · 사진으로 말 걸기</li>
+      </ol>
+    </div>
+    <div class="grp">
+      <p class="ph">PART 2 · 키우고 만나는 법</p>
+      <ol start="7">
+        <li>매력적으로 말하는 법</li>
+        <li>화술 4원리 (보너스)</li>
+        <li>호감 신호 읽기</li>
+        <li>말 놓기 타이밍</li>
+        <li>상황별 · 위기 대응</li>
+        <li>만남으로 이어지는 톡</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- 4 PART 1 -->
+<section class="slide center">
+  <span class="tag">PART 1</span>
+  <p class="serif divider-title" style="margin-top:24px">대화를 여는 법</p>
+</section>
+
+<!-- 5 마인드셋 조급함 -->
+<section class="slide">
+  <p class="kicker">마인드셋 ① 조급함이 모든 걸 망친다</p>
+  <h2 class="head">답장이 안 오면, 그 조급함이 화면을 건넌다</h2>
+  <div class="grid2">
+    <div class="box bad"><span class="lbl">BAD — 조급한 연속 톡</span>
+      <div style="display:flex;flex-direction:column;gap:6px;margin-top:6px">
+      <span class="bubble me">오늘 뭐해요?</span><span class="bubble me">자나?</span><span class="bubble me">바쁜가 보네요 ㅎㅎ</span></div>
+    </div>
+    <div class="box good"><span class="lbl">GOOD — 한 박자 두기</span>
+      <div style="display:flex;flex-direction:column;gap:6px;margin-top:6px">
+      <span class="bubble me">오늘 뭐해요?</span><span class="muted" style="font-size:17px">(답이 올 때까지 폰을 내려놓는다)</span></div>
+    </div>
+  </div>
+  <div class="box psych"><span class="lbl">💡 왜 통할까</span>매달리는 순간 '쉬운 사람'이 되고, 여유를 지키면 '아쉬울 것 없는 사람'이 된다.</div>
+</section>
+
+<!-- 6 마인드셋 2,3 -->
+<section class="slide">
+  <p class="kicker">마인드셋 ②③</p>
+  <h2 class="head">받는 사람이 되어보고, 힘을 뺀다</h2>
+  <h3 class="sub">② 보내기 전에 받는 사람이 되어본다</h3>
+  <p>"내가 여자라면, 이 톡을 받고 답하고 싶을까?" — 이 질문 하나로 거를 톡이 절반.</p>
+  <h3 class="sub">③ 잘 보이려 할수록 멀어진다</h3>
+  <p>애쓰는 티는 반드시 난다. <b>친한 친구한테 톡 하듯</b> 힘을 빼는 게 가장 강하다.</p>
+</section>
+
+<!-- 7 프로필 -->
+<section class="slide">
+  <p class="kicker">프로필 사진</p>
+  <h2 class="head">상대는 당신 말을 읽기 전에, 프사부터 본다</h2>
+  <div class="box key"><span class="lbl">핵심</span>사진은 실물보다 <b>무조건 잘 나와야</b> 한다. 여자도 실물 사기를 친다. 그게 기본값이다.</div>
+  <h3 class="sub">이건 당장 내려라</h3>
+  <p>애니·캐릭터 / 풍경만 / 단체 사진 / 정면 셀카 / 명언·글귀</p>
+</section>
+
+<!-- 8 첫톡 중요 -->
+<section class="slide">
+  <p class="kicker">첫 톡이 중요한 이유</p>
+  <h2 class="head">첫인상은 두 번 만들어진다</h2>
+  <div class="flow"><span class="step">오프라인 인상</span><span class="arr">+</span><span class="step">카톡 첫 톡</span><span class="arr">=</span><span class="step">상대 머릿속 최종 이미지</span></div>
+  <div class="box psych"><span class="lbl">💡 왜 통할까</span>처음 받은 인상으로 그 뒤를 해석한다(초두효과). 첫 톡이 좋으면 다음 톡도 좋게 읽힌다.</div>
+</section>
+
+<!-- 9 첫톡 예시 A -->
+<section class="slide">
+  <p class="kicker">첫 톡 예시 — 묻히지 않게</p>
+  <h2 class="head" style="margin-bottom:18px">"안녕하세요"는 카톡함에서 묻힌다</h2>
+  <div style="display:flex;gap:48px;justify-content:center;align-items:flex-start">
+    <div>
+      <p style="font-weight:700;color:var(--navy);margin-bottom:10px;font-size:19px">① 그날 상황 소환</p>
+      <div class="kt">
+        <div class="kt-head">‹ 민지</div>
+        <div class="kt-body">
+          <div class="kt-row r kt-me"><div class="kt-wrap"><div class="kt-msg">아까 갑자기 말 걸어서 놀랐죠 ㅋㅋ</div></div></div>
+          <div class="kt-row kt-her"><div class="kt-av">🙂</div><div class="kt-wrap"><div class="kt-name">민지</div><div class="kt-msg">ㅋㅋㅋ 좀 놀라긴 했어요</div></div></div>
+          <div class="kt-row r kt-me"><div class="kt-wrap"><div class="kt-msg">그 와중에 번호 준 거 보면 사람 좋으신 듯</div></div></div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <p style="font-weight:700;color:var(--navy);margin-bottom:10px;font-size:19px">② 프사 단서</p>
+      <div class="kt">
+        <div class="kt-head">‹ 민지</div>
+        <div class="kt-body">
+          <div class="kt-row r kt-me"><div class="kt-wrap"><div class="kt-msg">프사 보니까 여행 좋아하시나봐요</div></div></div>
+          <div class="kt-row kt-her"><div class="kt-av">🙂</div><div class="kt-wrap"><div class="kt-name">민지</div><div class="kt-msg">오 맞아요 ㅋㅋ 어떻게 알았지</div></div></div>
+          <div class="kt-row r kt-me"><div class="kt-wrap"><div class="kt-msg">사진마다 배경이 다르길래 ㅋㅋ</div></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 10 첫톡 공식 + 유형 -->
+<section class="slide">
+  <p class="kicker">첫 톡의 공식</p>
+  <h2 class="head">관찰 → 단서 하나 → 가볍게 던지기</h2>
+  <div class="flow"><span class="step">관찰</span><span class="arr">→</span><span class="step">단서 하나</span><span class="arr">→</span><span class="step">가볍게 던지기</span></div>
+  <table><tr><th>유형</th><th>핵심</th></tr>
+  <tr><td>그날 상황 소환</td><td>둘만 아는 순간</td></tr>
+  <tr><td>프사·상메 단서</td><td>"당신을 봤다"는 신호</td></tr>
+  <tr><td>추측 드립 / 맞히기 게임</td><td>답이 따라오게</td></tr>
+  <tr><td>안전빵 + 한 끗</td><td>한 줄 더 얹기</td></tr></table>
+</section>
+
+<!-- 11 인스타 -->
+<section class="slide">
+  <p class="kicker">인스타·프로필로 말 걸기</p>
+  <h2 class="head" style="margin-bottom:18px">단서가 없는 게 아니라, 안 본 거다</h2>
+  <div style="display:flex;gap:44px;align-items:center">
+    <div class="ig">
+      <div class="ig-head">
+        <div class="ig-avatar">🙂</div>
+        <div><div class="ig-id">@minji_log</div><div class="ig-stats">게시물 142 · 팔로워 1.2천 · 팔로잉 380</div></div>
+      </div>
+      <div class="ig-bio"><b>민지</b> ✈️ 여행 · 맛집 · 댕댕이<br><span class="quote">"오늘도 어디론가"</span></div>
+      <div class="ig-grid">
+        <div class="ig-cell" style="background:linear-gradient(135deg,#a1c4fd,#c2e9fb)">🏔️</div>
+        <div class="ig-cell" style="background:linear-gradient(135deg,#ffd1a9,#ff9a76)">🍝</div>
+        <div class="ig-cell" style="background:linear-gradient(135deg,#f6d365,#fda085)">🐕</div>
+        <div class="ig-cell" style="background:linear-gradient(135deg,#d4a5ff,#a18cd1)">☕</div>
+        <div class="ig-cell" style="background:linear-gradient(135deg,#84fab0,#8fd3f4)">🏖️</div>
+        <div class="ig-cell" style="background:linear-gradient(135deg,#fbc2eb,#a6c1ee)">🎸</div>
+        <div class="ig-cell" style="background:linear-gradient(135deg,#fccb90,#d57eeb)">🏋️</div>
+        <div class="ig-cell" style="background:linear-gradient(135deg,#6a85b6,#bac8e0)">🌃</div>
+        <div class="ig-cell" style="background:linear-gradient(135deg,#a1c4fd,#c2e9fb)">✈️</div>
+      </div>
+    </div>
+    <div style="flex:1">
+      <p class="big" style="margin-bottom:18px">아이디 · 소개란 · 피드 = <b>대화 소재 창고 + 성향 분석표</b></p>
+      <div class="box key"><span class="lbl">아이디</span><span class="cue">"@minji_log… log? 일기 쓰시나봐요 ㅋㅋ"</span></div>
+      <div class="box good"><span class="lbl">소개란 글귀</span><span class="cue">"'오늘도 어디론가' — 여행 진짜 좋아하시나봐요"</span></div>
+      <div class="box psych"><span class="lbl">피드로 성향 읽기</span><span class="cue">여행·맛집 多 → <b>활동적</b> · 댕댕이 → "이름 뭐예요?"</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 12 답장 늦을때 -->
+<section class="slide">
+  <p class="kicker">답장이 늦을 때</p>
+  <h2 class="head">재촉은 가장 빠른 자폭이다</h2>
+  <div class="box bad"><span class="lbl">절대 금지</span>"자나요?" "바쁘신가봐요" — 살아 있던 답장마저 끊어버린다.</div>
+  <ul>
+    <li>답이 오면 → 늦은 걸 짚지 말고 아무 일 없던 듯</li>
+    <li>안 오면 → 며칠 뒤 가볍게 한 번</li>
+    <li>답장 속도를 상대에게 맞춘다</li>
+  </ul>
+</section>
+
+<!-- 13 읽씹 -->
+<section class="slide">
+  <p class="kicker">읽씹·안읽씹 대응</p>
+  <h2 class="head">읽씹은 끝이 아니라, 잘못 대응해서 끝난다</h2>
+  <div class="flow"><span class="step">처음부터 읽씹<br><small class="muted">며칠 뒤 처음처럼</small></span><span class="arr">·</span><span class="step">연락 중 끊김<br><small class="muted">새 얘기로 리셋</small></span><span class="arr">·</span><span class="step">자주 씹힘<br><small class="muted">만남으로 전환</small></span></div>
+  <div class="box psych"><span class="lbl">💡 왜 통할까</span>추궁하는 순간 상대는 '안 만날 이유'를 갖는다. 모른 척 넘기면 다시 대화할 여지가 남는다.</div>
+</section>
+
+<!-- 13-2 읽씹 3가지 실전 예시 -->
+<section class="slide">
+  <p class="kicker">읽씹·안읽씹 대응</p>
+  <h2 class="head">상황별로, 이렇게 보낸다</h2>
+  <div class="kt3">
+    <div class="col">
+      <p class="tit">① 처음부터 읽씹</p>
+      <p class="sit">읽고 답이 없을 때 → 며칠 뒤 가볍게 다시</p>
+      <div class="kt">
+        <div class="kt-head">‹ 민지</div>
+        <div class="kt-body">
+          <div class="kt-row r kt-me"><div class="kt-wrap"><div class="kt-msg">민지님 안녕하세요 ㅎㅎ</div><span class="kt-read">읽음</span></div></div>
+          <div class="kt-sep">··· 3일 뒤 ···</div>
+          <div class="kt-row r kt-me"><div class="kt-wrap"><div class="kt-msg">ㅋㅋ갑자기 생각나서 — 그때 그 카페 이름 뭐였죠? 또 가고 싶은데 기억이 안 나서요</div></div></div>
+        </div>
+      </div>
+      <p class="key">따지지 말고, <b>답할 거리</b>를 새로 던진다</p>
+    </div>
+    <div class="col">
+      <p class="tit">② 연락 중 끊김</p>
+      <p class="sit">잘 되다 끊겼을 때 → 추궁 말고 새 화제</p>
+      <div class="kt">
+        <div class="kt-head">‹ 민지</div>
+        <div class="kt-body">
+          <p class="strike">"어제 갑자기 답이 없으시네요?"</p>
+          <div class="kt-row r kt-me"><div class="kt-wrap"><div class="kt-msg">아 맞다 강아지 키운다 했죠? 오늘 길에서 완전 똑같이 생긴 애 봄 ㅋㅋㅋ</div></div></div>
+          <div class="kt-row kt-her"><div class="kt-av">🙂</div><div class="kt-wrap"><span class="kt-name">민지</span><div class="kt-msg">헐 사진요 사진!! ㅋㅋㅋ</div></div></div>
+        </div>
+      </div>
+      <p class="key">"왜 답 안 해요"는 <b>만날 이유</b>를 뺏는다</p>
+    </div>
+    <div class="col">
+      <p class="tit">③ 자주 씹힘</p>
+      <p class="sit">자꾸 느리고 씹힐 때 → 톡 말고 만남으로</p>
+      <div class="kt">
+        <div class="kt-head">‹ 민지</div>
+        <div class="kt-body">
+          <div class="kt-row r kt-me"><div class="kt-wrap"><div class="kt-msg">민지님 톡 텀이 점점 길어지는데 ㅋㅋ 이거 만나서 따져야겠는데요</div></div></div>
+          <div class="kt-row r kt-me"><div class="kt-wrap"><div class="kt-msg">카페 가기로 한 거 이번 주 토요일 어때요?</div></div></div>
+          <div class="kt-row kt-her"><div class="kt-av">🙂</div><div class="kt-wrap"><span class="kt-name">민지</span><div class="kt-msg">아 ㅋㅋㅋ 토요일 좋아요</div></div></div>
+        </div>
+      </div>
+      <p class="key">톡에서 안 풀리면 <b>만나서</b> 푼다</p>
+    </div>
+  </div>
+</section>
+
+<!-- 14 대화 끊김 -->
+<section class="slide">
+  <p class="kicker">대화가 끊겼을 때</p>
+  <h2 class="head">취조하지 말고, 캐치볼하라</h2>
+  <div class="kt2">
+    <div class="col b">
+      <p class="tit">✕ 취조형</p>
+      <div class="kt">
+        <div class="kt-head">‹ 민지</div>
+        <div class="kt-body">
+          <div class="kt-row r kt-me"><div class="kt-wrap"><div class="kt-msg">오늘 뭐 했어요?</div></div></div>
+          <div class="kt-row kt-her"><div class="kt-av">🙂</div><div class="kt-wrap"><div class="kt-msg">그냥 집에 있었어요</div></div></div>
+          <div class="kt-row r kt-me"><div class="kt-wrap"><div class="kt-msg">아 그렇구나 ㅎㅎ 밥은요?</div></div></div>
+          <div class="kt-row kt-her"><div class="kt-av">🙂</div><div class="kt-wrap"><div class="kt-msg">먹었어요</div></div></div>
+        </div>
+      </div>
+      <p class="cap">질문→단답→질문… <b>상대만 계속 일한다</b></p>
+    </div>
+    <div class="col g">
+      <p class="tit">✓ 캐치볼형</p>
+      <div class="kt">
+        <div class="kt-head">‹ 민지</div>
+        <div class="kt-body">
+          <div class="kt-row r kt-me"><div class="kt-wrap"><div class="kt-msg">오늘 뭐 했어요?</div></div></div>
+          <div class="kt-row kt-her"><div class="kt-av">🙂</div><div class="kt-wrap"><div class="kt-msg">그냥 집에 있었어요</div></div></div>
+          <div class="kt-row r kt-me"><div class="kt-wrap"><div class="kt-msg">오 집순이시구나 ㅋㅋ 나도 오늘 종일 넷플 봤는데 볼 거 추천 좀</div></div></div>
+          <div class="kt-row kt-her"><div class="kt-av">🙂</div><div class="kt-wrap"><div class="kt-msg">ㅋㅋㅋ 뭐 봤는데요?</div></div></div>
+        </div>
+      </div>
+      <p class="cap">리액션 + <b>내 얘기</b> → 상대가 먼저 물어본다</p>
+    </div>
+  </div>
+</section>
+
+<!-- 15 사진 대화 -->
+<section class="slide">
+  <p class="kicker">사진·미디어로 대화하기</p>
+  <h2 class="head">사진 한 장 = 얘깃거리 열 개</h2>
+  <p class="big">할 말이 없으면 사진을 꺼내라.</p>
+  <p style="margin-top:10px">음식 사진 하나에도 — 뭘 시켰는지 · 한입 먹은 흔적 · 빠진 것 · "나도 한 입 보내줘요"</p>
+  <div class="box key"><span class="lbl">핵심</span>관찰력이 곧 대화량이다. 사진·콘텐츠는 둘 다 보는 '공동의 화제'.</div>
+</section>
+
+<!-- 16 PART 2 -->
+<section class="slide center">
+  <span class="tag">PART 2</span>
+  <p class="serif divider-title" style="margin-top:24px">대화를 키우고 만나는 법</p>
+</section>
+
+<!-- 17 매력적으로 -->
+<section class="slide">
+  <p class="kicker">매력적으로 말하는 법</p>
+  <h2 class="head">무슨 말을 하느냐보다, 어떻게 말하느냐</h2>
+  <ul>
+    <li><b>리액션을 키운다</b> — "헐 3시간요?? 그건 빵이 아니라 트로피인데"</li>
+    <li><b>칭찬보다 장난</b> — 거리를 좁히는 말</li>
+    <li><b>상황을 비트는 드립</b> — 빵 터뜨리기보다 "재밌다"를 쌓기</li>
+  </ul>
+</section>
+
+<!-- 18 화술 4원리 -->
+<section class="slide">
+  <p class="kicker">화술 4원리 · 보너스</p>
+  <h2 class="head">잘하는 사람은 이 넷을 굴린다</h2>
+  <div class="grid2">
+    <div class="box key"><span class="lbl">극단값</span>작게 말하지 않는다 (오버 + 진지한 톤)</div>
+    <div class="box key"><span class="lbl">역발상</span>질문에 곧이곧대로 답하지 않는다</div>
+    <div class="box key"><span class="lbl">메타인지</span>상황·관계 자체를 말한다</div>
+    <div class="box key"><span class="lbl">완급조절</span>지르고 물러난다 / 셀프디스</div>
+  </div>
+</section>
+
+<!-- 19 호감 신호 -->
+<section class="slide">
+  <p class="kicker">호감 신호 읽는 법</p>
+  <h2 class="head">같은 질문, 답장에서 마음이 보인다</h2>
+  <div class="kt2">
+    <div class="col g">
+      <p class="tit">♡ 관심 있을 때</p>
+      <div class="kt">
+        <div class="kt-head">‹ 민지</div>
+        <div class="kt-body">
+          <div class="kt-row r kt-me"><div class="kt-wrap"><div class="kt-msg">주말에 뭐 해요?</div></div></div>
+          <div class="kt-row kt-her"><div class="kt-av">🙂</div><div class="kt-wrap"><div class="kt-msg">아직 안 정했어요 ㅋㅋ ○○님은요?? 재밌는 거 있음 추천 좀요 ㅎㅎ</div></div></div>
+        </div>
+      </div>
+      <p class="cap">되묻고 · ㅋㅋ 섞고 · <b>먼저 질문</b></p>
+    </div>
+    <div class="col b">
+      <p class="tit">… 식었을 때</p>
+      <div class="kt">
+        <div class="kt-head">‹ 민지</div>
+        <div class="kt-body">
+          <div class="kt-row r kt-me"><div class="kt-wrap"><div class="kt-msg">주말에 뭐 해요?</div></div></div>
+          <div class="kt-row kt-her"><div class="kt-av">🙂</div><div class="kt-wrap"><div class="kt-msg">그냥 쉬어요</div></div></div>
+        </div>
+      </div>
+      <p class="cap">단답 · 안 되묻고 · <b>대화 닫음</b></p>
+    </div>
+  </div>
+  <p class="muted" style="margin-top:14px;text-align:center">단, 하나가 아니라 <b>흐름</b>으로 읽어라.</p>
+</section>
+
+<!-- 20 말 놓기 -->
+<section class="slide">
+  <p class="kicker">말 놓기 타이밍</p>
+  <h2 class="head">존댓말은 보이지 않는 벽이다</h2>
+  <p style="margin-bottom:4px">상대가 <b>반말을 슬쩍 섞기 시작하면</b> 신호. 진지하게 허락받지 말고 장난처럼 받아쳐라.</p>
+  <div class="ktc">
+    <div class="kt">
+      <div class="kt-head">‹ 민지</div>
+      <div class="kt-body">
+        <div class="kt-row kt-her"><div class="kt-av">🙂</div><div class="kt-wrap"><div class="kt-msg">ㅋㅋㅋ 그건 좀 아니지 않나</div></div></div>
+        <div class="kt-row r kt-me"><div class="kt-wrap"><div class="kt-msg">ㅋㅋ 어 방금 반말했어요</div></div></div>
+        <div class="kt-row r kt-me"><div class="kt-wrap"><div class="kt-msg">우리 그냥 말 놓자</div></div></div>
+        <div class="kt-row kt-her"><div class="kt-av">🙂</div><div class="kt-wrap"><div class="kt-msg">헐 ㅋㅋㅋ 들켰네 그래 놓자</div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 21 상황별 -->
+<section class="slide">
+  <p class="kicker">상황별 대응</p>
+  <h2 class="head">상황을 만남이나 장난으로 연결한다</h2>
+  <ul>
+    <li><b>핫플 갔을 때</b> — "거기 맛집 많은데 ㅋㅋ 혼자만 재밌게 놀기 없기" (만남 암시)</li>
+    <li><b>운동·일로 바쁠 때</b> — 붙잡지 말고 내 할 일 하러 (여유)</li>
+    <li><b>영화·콘텐츠</b> — "명장면 딱 세 개만 꼽아봐요" (미션)</li>
+  </ul>
+</section>
+
+<!-- 22 실수 -->
+<section class="slide">
+  <p class="kicker">단계별 피해야 할 실수</p>
+  <h2 class="head">단계마다 발목 잡는 실수가 따로 있다</h2>
+  <table><tr><th>단계</th><th>실수 → 대안</th></tr>
+  <tr><td>첫 톡</td><td>연달아 보내기 → 한 통 보내고 기다리기</td></tr>
+  <tr><td>대화 유지</td><td>질문 폭격 → 내 얘기 + 키워드 잡기</td></tr>
+  <tr><td>약속 잡기</td><td>너무 늦게/무겁게 → 흐름에 가볍게</td></tr></table>
+  <p class="muted" style="margin-top:14px">가장 치명적인 건 <b>애쓰는 게 티 나는 것</b>. 마인드로만 막는다.</p>
+</section>
+
+<!-- 23 죽은번호 + 전화 -->
+<section class="slide">
+  <p class="kicker">위기 대응</p>
+  <h2 class="head">죽은 번호 살리기 · 전화</h2>
+  <h3 class="sub">죽은 번호</h3>
+  <p>몇 주·몇 달 된 번호도 <b>우연한 명분</b>으로 추궁 없이 딱 한 번. "갑자기 그때 말한 마라탕집 보고 생각나서"</p>
+  <h3 class="sub">전화·보이스톡</h3>
+  <p>목소리는 거리를 단숨에 좁힌다. 친해진 뒤 가볍게, 짧게.</p>
+</section>
+
+<!-- 24 만남 -->
+<section class="slide">
+  <p class="kicker">만남으로 이어지는 톡</p>
+  <h2 class="head">좋은 흐름에 가볍게 얹고, 날짜로 못 박는다</h2>
+  <div class="ktc">
+    <div class="kt">
+      <div class="kt-head">‹ 민지</div>
+      <div class="kt-body">
+        <div class="kt-row kt-her"><div class="kt-av">🙂</div><div class="kt-wrap"><div class="kt-msg">저 그 집 마라탕 진짜 좋아해요</div></div></div>
+        <div class="kt-row r kt-me"><div class="kt-wrap"><div class="kt-msg">헐 나도 ㅋㅋ 그럼 담에 같이 가요</div></div></div>
+        <div class="kt-row kt-her"><div class="kt-av">🙂</div><div class="kt-wrap"><div class="kt-msg">ㅋㅋ 좋죠</div></div></div>
+        <div class="kt-row r kt-me"><div class="kt-wrap"><div class="kt-msg">목요일이랑 토요일 중에 언제 편해요?</div></div></div>
+        <div class="kt-row kt-her"><div class="kt-av">🙂</div><div class="kt-wrap"><div class="kt-msg">토요일이요!</div></div></div>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:14px;max-width:300px;align-self:center">
+      <p class="strike" style="color:var(--red);text-decoration:line-through;opacity:.8;font-size:15px">"언제 시간 되세요?"</p>
+      <p style="font-size:16px;line-height:1.5">막연한 질문은 <b>미뤄진다</b>.<br>두 개 중 <b style="color:var(--blue)">고르게</b> 하면 답이 쉽다.</p>
+      <div class="box key"><span class="lbl">핵심</span>① 흐름에 얹기 → ② 날짜 2개 → ③ 확정</div>
+    </div>
+  </div>
+</section>
+
+<!-- 24-2 체크리스트 -->
+<section class="slide">
+  <p class="kicker">오늘 가져갈 것</p>
+  <h2 class="head">막힐 때 펼쳐보는 10가지</h2>
+  <div class="chk">
+    <div>조급함이 화면을 건넌다 — <b>힘 빼기</b></div>
+    <div>프사는 실물보다 잘 나와야 한다</div>
+    <div>첫 톡은 <b>관찰 → 단서 → 가볍게</b></div>
+    <div>"안녕하세요"는 카톡함에서 묻힌다</div>
+    <div>재촉은 가장 빠른 자폭이다</div>
+    <div>읽씹엔 따지지 말고 <b>새 화제</b></div>
+    <div>취조 말고 <b>캐치볼</b> (내 얘기 던지기)</div>
+    <div>할 말 없으면 <b>사진</b>을 꺼내라</div>
+    <div>신호는 하나 말고 <b>흐름</b>으로 읽기</div>
+    <div>만남은 흐름에 얹고 <b>날짜 2개</b>로</div>
+  </div>
+  <p class="muted" style="margin-top:20px;text-align:center">외우지 말 것. 막히면 이 페이지만 다시 보면 된다.</p>
+</section>
+
+<!-- 25 마무리 -->
+<section class="slide center">
+  <p class="kicker">마무리</p>
+  <h2 class="head" style="font-size:52px">이것만 따라 해도,<br>당신은 이미 초보가 아니다</h2>
+  <p class="big muted">완벽하지 않아도 된다. 오늘 배운 걸 <b>실제로 한 번</b> 써보는 것.</p>
+  <p style="margin-top:30px;color:var(--blue);font-weight:800;font-size:24px">Q & A</p>
+</section>
+
+</div></div>
+<div class="nav"><span id="cur">1</span> / <span id="tot">25</span></div>
+<div class="hint">← → 또는 클릭으로 이동</div>
+<script>
+const s=[...document.querySelectorAll('.slide')];let i=0;document.getElementById('tot').textContent=s.length;
+function show(n){s[i].classList.remove('active');i=Math.max(0,Math.min(s.length-1,n));s[i].classList.add('active');document.getElementById('cur').textContent=i+1}
+function fit(){const sc=Math.min(innerWidth/1280,innerHeight/720);document.getElementById('deck').style.transform='scale('+sc+')'}
+addEventListener('resize',fit);fit();show(0);
+addEventListener('keydown',e=>{if(['ArrowRight',' ','PageDown'].includes(e.key)){e.preventDefault();show(i+1)}if(['ArrowLeft','PageUp'].includes(e.key))show(i-1)});
+addEventListener('click',e=>{show(i+(e.clientX>innerWidth/2?1:-1))});
+</script>
+</body>
+</html>
