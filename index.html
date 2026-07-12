@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>답장의 기술 — 강의 슬라이드</title>
+<title>카톡의 정석 — 강의 슬라이드</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@700;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
@@ -43,8 +43,11 @@ th{background:var(--navy);color:#fff;padding:10px 14px;text-align:left}
 td{padding:9px 14px;border-bottom:1px solid var(--line)}
 ul{padding-left:24px}li{margin:6px 0}
 .center{align-items:center;text-align:center}
-.nav{position:fixed;bottom:18px;right:28px;color:#888;font-size:15px;z-index:10;font-weight:600}
+.nav{position:fixed;top:14px;right:20px;color:#fff;font-size:15px;z-index:21;font-weight:800;background:rgba(17,17,17,.72);border:1px solid rgba(255,255,255,.18);padding:4px 13px;border-radius:20px}
+.nav #cur{color:#7cc0ff}
 .hint{position:fixed;bottom:18px;left:28px;color:#555;font-size:13px;z-index:10}
+.progress{position:fixed;top:0;left:0;right:0;height:5px;background:rgba(255,255,255,.09);z-index:20}
+.progress__bar{height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--purple));transition:width .25s ease}
 .cover-title{font-size:80px;font-weight:900}
 .divider-title{font-size:60px;font-weight:900}
 /* 인스타 mockup */
@@ -142,20 +145,46 @@ ul{padding-left:24px}li{margin:6px 0}
 .cur{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:18px;text-align:left}
 .cur .c{background:var(--tint);border-radius:12px;padding:14px 13px}
 .cur .pt{font-weight:800;color:var(--blue);font-size:18px;line-height:1.1}
-.cur .pd{font-size:12px;color:var(--navy);font-weight:700;margin:3px 0 11px}
+.cur .pd{font-size:13px;color:var(--navy);font-weight:700;margin:3px 0 12px}
 .cur .pt.pp{color:var(--purple)}
-.cur ul{margin:0;padding-left:15px;display:flex;flex-direction:column;gap:7px}
-.cur li{font-size:12.5px;line-height:1.4;color:var(--muted)}
-.cur li b{color:var(--ink);font-size:13px}
+.cur ul{margin:0;padding-left:15px;display:flex;flex-direction:column;gap:9px}
+.cur li{font-size:14px;line-height:1.45;color:var(--muted)}
+.cur li b{color:var(--ink);font-size:15px}
+/* 포켓몬 턴제 인트로 */
+.pk-screen{position:relative;background:#f7f4e8;border:4px solid #202020;border-radius:12px;overflow:hidden;box-shadow:0 5px 0 #111,0 8px 20px rgba(0,0,0,.3);font-family:ui-monospace,'Courier New',monospace}
+.pk-svg{display:block;width:100%;height:auto;background:linear-gradient(#e9f6ff 0%,#e9f6ff 58%,#f3ecd6 58%,#f3ecd6 100%)}
+.pk-flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
+.pk-flash.go{animation:pkfl 1.7s ease-out forwards}
+@keyframes pkfl{0%,10%{opacity:0}15%{opacity:.85}30%{opacity:0}100%{opacity:0}}
+.pk-wild{opacity:0}
+.pk-wild.go{animation:pkwin .5s ease-out .35s forwards,pkbob 2.6s ease-in-out 1.3s infinite}
+@keyframes pkwin{from{transform:translateX(92px);opacity:0}to{transform:translateX(0);opacity:1}}
+@keyframes pkbob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+.pk-me{opacity:0}
+.pk-me.go{animation:pkmin .5s ease-out .95s forwards}
+@keyframes pkmin{from{transform:translateX(-92px);opacity:0}to{transform:translateX(0);opacity:1}}
+.pk-heart{transform-box:fill-box;transform-origin:center;animation:pkpp 1.3s ease-in-out 1.6s infinite}
+@keyframes pkpp{0%,100%{transform:scale(.8);opacity:.65}50%{transform:scale(1.15);opacity:1}}
+.pk-spk{animation:pktw 1.1s steps(2) 1.4s infinite}
+@keyframes pktw{0%,100%{opacity:.15}50%{opacity:1}}
+.pk-dbox{position:relative;background:#fff;margin:8px;border:3px solid #384c6b;border-radius:9px;box-shadow:inset 0 0 0 2px #fff,inset 0 0 0 4px #7d93b3;padding:12px 16px 16px}
+.pk-dbox p{margin:0;font-size:21px;line-height:1.6;font-weight:700;color:#1a1a1a;letter-spacing:.3px;min-height:60px}
+.pk-cur{border-right:3px solid #1a1a1a;margin-left:2px}
+.pk-cur.blink{animation:pkcb .6s steps(1) infinite}
+@keyframes pkcb{50%{border-color:transparent}}
+.pk-arw{position:absolute;right:13px;bottom:8px;color:#384c6b;font-size:16px;opacity:0}
+.pk-arw.on{animation:pkbk .8s steps(1) infinite}
+@keyframes pkbk{0%,100%{opacity:1}50%{opacity:0}}
+.pk-badge{position:absolute;top:9px;left:11px;z-index:2;background:#ffe400;color:#3a2e00;font-size:14px;font-weight:800;padding:3px 11px;border-radius:12px;box-shadow:0 2px 0 #b89e00}
 </style>
 </head>
 <body>
 <div class="stage"><div id="deck">
 
 <section class="slide active center">
-  <p class="serif cover-title">답장의 기술</p>
+  <p class="serif cover-title">카톡의 정석</p>
   <div style="width:80px;height:3px;background:var(--blue);margin:28px 0"></div>
-  <p class="big muted">카톡이 막히는 남자를 위한 · 3시간 30분 실전 강의</p>
+  <p class="big muted">카톡의 A to Z</p>
 </section>
 
 <section class="slide">
@@ -169,7 +198,19 @@ ul{padding-left:24px}li{margin:6px 0}
     <span class="arr">→</span>
     <span class="step">카톡에 적용</span>
   </div>
-  <p class="muted">예제를 통해 어떻게 적용해야 하는지 학습한다. 중간에 <b>휴식 2회</b> 있으니 부담 없이.</p>
+  <p class="muted">예제로 어떻게 적용해야 하는지 학습한다. 중간에 <b>휴식 2회</b> 있으니 부담 없이.</p>
+</section>
+
+<section class="slide center">
+  <p class="kicker" style="color:var(--purple)">시작 전 · 사전과제</p>
+  <h2 class="head">가져온 <b>3가지</b>를 지금 꺼내세요</h2>
+  <div class="selfcheck">
+    <p class="sc-lbl">✍ 오늘 모든 실습은 이 재료로 합니다</p>
+    <div class="sc-item">타겟 1명 — 실제로 잘되고 싶은 그 사람</div>
+    <div class="sc-item">막힌 카톡 — 끊기거나 답답했던 그 대화</div>
+    <div class="sc-item">자가진단 Before 점수 — 강의 끝에 다시 비교</div>
+  </div>
+  <p class="muted" style="margin-top:14px">안 가져왔어도 괜찮습니다. 지금 머릿속에 <b>한 사람</b>만 정하세요.</p>
 </section>
 
 <section class="slide">
@@ -179,41 +220,41 @@ ul{padding-left:24px}li{margin:6px 0}
     <div class="c">
       <p class="pt">1부</p><p class="pd">대화를 여는 법</p>
       <ul>
-        <li><b>마인드셋</b> 조급함·받는 사람·힘 빼기</li>
+        <li><b>마인드셋</b> · 3원칙</li>
         <li><b>프로필 사진</b></li>
-        <li><b>첫 톡</b> 경로별·유형 3종·인스타</li>
-        <li><b>답장 늦을 때·읽씹</b> 재촉·3분류·명분 5선</li>
-        <li><b>대화 운영</b> 단답·감정·받아치기·미러링·놀거리 9종·캐치볼</li>
+        <li><b>첫 톡</b> · 유형 3종</li>
+        <li><b>답장·읽씹</b> · 명분 5선</li>
+        <li><b>대화 운영</b> · 놀거리 9종</li>
       </ul>
     </div>
     <div class="c">
       <p class="pt">2부</p><p class="pd">키우고 만나는 법</p>
       <ul>
-        <li><b>매력 화술</b> 리액션·장난·드립·4원리·멘트뱅크</li>
-        <li><b>호감 신호·말 놓기</b> 점수표·혼합신호·식는 신호</li>
-        <li><b>상황별 대응</b> 9가지 상황 사전</li>
-        <li><b>위기 대응</b> 실수·죽은번호·전화·미룸·자가진단</li>
-        <li><b>만남</b> 약속 잡기·첫 만남 공식</li>
+        <li><b>매력 화술</b> · 4원리</li>
+        <li><b>호감 신호·말 놓기</b></li>
+        <li><b>상황별 대응</b> · 9가지 사전</li>
+        <li><b>위기 대응</b></li>
+        <li><b>만남</b> · 첫 만남 공식</li>
       </ul>
     </div>
     <div class="c">
       <p class="pt pp">3부</p><p class="pd">섹슈얼 토크 · 심화편</p>
       <ul>
-        <li>플러팅·텐션 빌드업</li>
-        <li>수위는 사다리처럼</li>
-        <li>만나기 전 기대치 관리</li>
-        <li>차단·잠수 대처</li>
-        <li>흔들리지 않는 멘탈·다중 관리</li>
+        <li><b>플러팅·텐션</b></li>
+        <li><b>수위 사다리</b> · 5단계</li>
+        <li><b>기대치 관리</b></li>
+        <li><b>차단·잠수 대처</b></li>
+        <li><b>멘탈·다중 관리</b></li>
       </ul>
     </div>
     <div class="c">
       <p class="pt">4부</p><p class="pd">부록</p>
       <ul>
-        <li>바로 쓰는 한마디 사전</li>
-        <li>보내기 전 체크리스트 3종</li>
-        <li>NG 단어·표현 블랙리스트</li>
-        <li>신호 빠른 색인</li>
-        <li>상황 → 어느 장 색인</li>
+        <li><b>한마디 사전</b></li>
+        <li><b>체크리스트</b> · 3종</li>
+        <li><b>NG 블랙리스트</b></li>
+        <li><b>신호 색인</b></li>
+        <li><b>상황별 색인</b></li>
       </ul>
     </div>
   </div>
@@ -269,9 +310,32 @@ ul{padding-left:24px}li{margin:6px 0}
   <p class="big">번호는 받는데, <b>카톡이 잘 안 된다.</b></p>
   <div class="box key">
     <span class="lbl">외모·스펙 문제가 아니다</span>
-    번호를 받았다면 매력은 이미 통과했다. 진짜 문제는 받은 번호로 카톡을 어떻게 이어가느냐다.
+    번호를 받았다면 최소한 문은 열린 상태다. 진짜 문제는 받은 번호로 카톡을 어떻게 이어가느냐다.
   </div>
   <p class="muted">카톡은 타고난 센스가 아니라 배울 수 있는 기술이다. 기술에는 패턴이 있다.</p>
+</section>
+
+<section class="slide">
+  <p class="kicker">대부분의 착각</p>
+  <h2 class="head">"이 정도면 <b>답장 오겠지</b>"</h2>
+  <p class="muted">대부분의 남자가 믿는 세 가지. 전부 착각이다.</p>
+  <div class="flow" style="margin:20px 0;flex-wrap:wrap">
+    <span class="step" style="text-decoration:line-through;opacity:.6">잘생겼으니까</span>
+    <span class="step" style="text-decoration:line-through;opacity:.6">말을 잘하니까</span>
+    <span class="step" style="text-decoration:line-through;opacity:.6">매력 있으니까</span>
+  </div>
+  <div class="box bad"><span class="lbl">현실</span>여자는 <b>대부분의 남자에게</b> 친절할 이유가 없다.</div>
+  <div class="box psych"><span class="lbl">💡 그렇기 때문에</span>답장은 기다리는 게 아니라, <b>만들어내는 것</b>이다. 이 착각을 버리는 순간부터 시작이다.</div>
+</section>
+
+<section class="slide">
+  <p class="kicker">왜 유튜브·연애 강의를 봐도 안 될까</p>
+  <h2 class="head">영상은 <b>멘트만</b> 준다 → 배워야 할 건 <b>원리</b>다</h2>
+  <div class="grid2" style="margin-top:14px">
+    <div class="box bad"><span class="lbl">멘트</span>외운 대사는 상황이 조금만 바뀌어도 안 통한다. 딱 그 상황에만 맞는 답이라 순서가 없다.</div>
+    <div class="box good"><span class="lbl">원리</span>원리는 상황이 바뀌어도 그대로 통한다. 왜 그렇게 말하는지 알면 어디든 써먹는다.</div>
+  </div>
+  <div class="box psych" style="margin-top:12px"><span class="lbl">💡 진짜 문제</span>멘트를 몰라서 막히는 게 아니다. 원리를 모르니 상황이 바뀌면 또 막힌다. 오늘은 그 원리를 가져간다.</div>
 </section>
 
 <section class="slide">
@@ -363,12 +427,37 @@ ul{padding-left:24px}li{margin:6px 0}
   </div>
 </section>
 
+<section class="slide">
+  <p class="kicker">세 마인드를 관통하는 하나</p>
+  <h2 class="head">카톡엔 보이지 않는 <b>값</b>이 붙는다</h2>
+  <p class="muted">조급함도, 힘주기도 결국 같은 걸 깎아먹는다 — 내 '값'이다.</p>
+  <div class="grid2" style="margin-top:10px">
+    <div class="box bad"><span class="lbl">✕ 매달리면 값이 떨어진다</span>연달아 보내고, 재촉하고, 애쓴 티가 나면 — <b>"쉬운 사람"</b>이 된다.</div>
+    <div class="box good"><span class="lbl">✓ 여유를 지키면 값이 지켜진다</span>한 박자 늦게, 담백하게, 안 와도 그만 — <b>"아쉬울 것 없는 사람"</b>이 된다.</div>
+  </div>
+  <div class="box psych"><span class="lbl">💡 오늘 내내 판정은 하나</span>기법이 달라도 물음은 같다 — <b>"이 톡, 내 값을 올리나 내리나?"</b> 여유가 매력인 이유가 바로 이 값이다.</div>
+</section>
+
+<section class="slide">
+  <p class="kicker">여유의 정체</p>
+  <h2 class="head">여유는 성격이 아니라 <b>숫자</b>에서 나온다</h2>
+  <p class="muted">비울 게 하나뿐이면 절대 안 비워진다. 한 명에 100을 걸지 말고 셋에 나눠 걸어라.</p>
+  <table style="margin-top:10px">
+    <tr><th></th><th>한 명에 집중</th><th>여러 명과 알아가기 (3~4명)</th></tr>
+    <tr><td>답장 안 올 때</td><td>하루가 무너짐</td><td>별일 아님</td></tr>
+    <tr><td>톡의 무게</td><td>무겁고 절박함</td><td>가볍고 여유로움</td></tr>
+    <tr><td>상대가 느끼는 것</td><td>부담</td><td>편안함</td></tr>
+    <tr><td>결과</td><td>매달릴수록 멀어짐</td><td>여유로울수록 끌림</td></tr>
+  </table>
+  <div class="box key" style="margin-top:12px"><span class="lbl">덜 애쓰는 쪽이 우위</span>내 70 : 상대 30 → 끌려다님. 내가 늘 더 많이 보내고 있다면 그게 신호다. 한 박자 쉬어라.</div>
+</section>
+
 <section class="slide center">
   <span class="tag" style="background:var(--purple)">실습</span>
   <h2 class="head" style="margin-top:20px">최근 카톡 대화 3개를 열어본다</h2>
   <p class="big muted">내가 보낸 톡에서 '조급함'과 '힘 들어간 곳'을 직접 찾아 표시해본다.</p>
   <div class="selfcheck">
-    <p class="sc-lbl">✅ 이렇게 찾아본다</p>
+    <p class="sc-lbl">✅ 이렇게 찾아본다 <span style="color:var(--muted);font-weight:600;font-size:14px">· 워크북 PART 1</span></p>
     <div class="sc-item">답이 오기 전에 연달아 보낸 톡이 있나?</div>
     <div class="sc-item">물음표로 끝나는 추궁성 문장이 있나?</div>
     <div class="sc-item">"ㅎㅎ·ㅋㅋ"로 어색함을 메우고 있진 않나?</div>
@@ -377,7 +466,7 @@ ul{padding-left:24px}li{margin:6px 0}
 
 <section class="slide center">
   <p class="kicker">잠깐, 같이 생각해보기</p>
-  <h2 class="head" style="font-size:40px">존예녀 번호를 드디어 땄습니다.<br>카톡 열기 전에, 뭐부터 할까요?</h2>
+  <h2 class="head" style="font-size:40px">마음에 드는 사람 번호를 드디어 받았습니다.<br>카톡 열기 전에, 뭐부터 할까요?</h2>
   <p class="big muted" style="margin-top:20px">✋ 손 들어보세요</p>
 </section>
 
@@ -430,7 +519,7 @@ ul{padding-left:24px}li{margin:6px 0}
 <section class="slide center">
   <span class="tag" style="background:var(--purple)">실습</span>
   <h2 class="head" style="margin-top:20px">지금 내 프사를 열고 체크하라</h2>
-  <p class="big muted">하나라도 ✕면 오늘 갈아끼운다</p>
+  <p class="big muted">하나라도 ✕면 오늘 갈아끼운다 <b style="color:var(--purple)">· ✍ 워크북 PART 1</b></p>
   <div class="chk" style="margin-top:28px;text-align:left">
     <div>얼굴이 또렷이 보인다 (단체·풍경·캐릭터 ✕)</div>
     <div>정색 말고 자연스러운 표정이다</div>
@@ -486,7 +575,7 @@ ul{padding-left:24px}li{margin:6px 0}
         <div class="kt-row r kt-me"><div class="kt-wrap"><div class="kt-msg">어제 보니까 되게 밝아 보이던데 ㅋㅋ</div></div></div>
         <div class="kt-row r kt-me"><div class="kt-wrap"><div class="kt-msg">오늘 무슨 기분 좋은 일 있었나봐요~?</div></div></div>
       </div></div>
-      <p class="cap">콜드리딩 + 상황 전달 → "나를 봤다"는 신호</p>
+      <p class="cap">슬쩍 넘겨짚기 + 상황 전달 → "나를 봤다"는 신호</p>
     </div>
   </div>
   <div class="box key"><span class="lbl">핵심</span>첫 톡은 멋있을 필요가 없다. 남들과 <b>'다르기만'</b> 하면 절반은 이긴 것이다.</div>
@@ -643,7 +732,7 @@ ul{padding-left:24px}li{margin:6px 0}
   <h2 class="head" style="margin-top:20px">머릿속 그 사람에게 보낼 첫 톡, 한 줄 써보기</h2>
   <p class="big muted">프사·인스타·그날 상황에서 <b>단서 하나</b>를 고르고 → 그 사람에게만 할 수 있는 한마디로 가볍게.</p>
   <div class="selfcheck">
-    <p class="sc-lbl">✅ 보내기 전 셀프체크</p>
+    <p class="sc-lbl">✅ 보내기 전 셀프체크 <span style="color:var(--muted);font-weight:600;font-size:14px">· 워크북 PART 1</span></p>
     <div class="sc-item">그 사람'에게만' 할 수 있는 말인가? (누구에게나 OK면 ✕)</div>
     <div class="sc-item">"안녕하세요"처럼 카톡함에 묻히는 인사는 아닌가?</div>
     <div class="sc-item">상대가 1초 만에 가볍게 답할 수 있나?</div>
@@ -696,7 +785,7 @@ ul{padding-left:24px}li{margin:6px 0}
       <p class="muted">→ 아무 일 없던 듯 = 매력</p>
     </div>
   </div>
-  <div class="box psych"><span class="lbl">💡 왜 통할까</span>재촉은 '아쉬운 쪽은 나'라는 신호다. 사람은 안달하지 않는 쪽에 더 끌린다.</div>
+  <div class="box psych"><span class="lbl">💡 왜 통할까</span>재촉은 '아쉬운 쪽은 나'라는 신호 — 그 순간 <b>내 값이 떨어진다.</b> 사람은 안달하지 않는 쪽에 더 끌린다.</div>
 </section>
 
 <section class="slide">
@@ -725,7 +814,7 @@ ul{padding-left:24px}li{margin:6px 0}
       <div class="kt-body">
         <div class="kt-row r kt-me"><div class="kt-wrap"><div class="kt-msg">예린씨 잘 들어가셨어요? ㅎㅎ</div></div></div>
         <div class="kt-sep">3일 뒤</div>
-        <div class="kt-row r kt-me"><div class="kt-wrap"><div class="kt-msg">헐 거기도 첫눈 와요?? 여긴 지금 미친듯이 쏟아짐 ㅋㅋㅋ</div></div></div>
+        <div class="kt-row r kt-me"><div class="kt-wrap"><div class="kt-msg">헐 거기도 첫눈 와요?? 여긴 지금 미친듯이 쏟아져요 ㅋㅋㅋ</div></div></div>
         <div class="kt-row kt-her"><div class="kt-av">🙂</div><div class="kt-wrap"><div class="kt-msg">헉 진짜요?? 여기도 방금 오기 시작했어요 ㅋㅋ</div></div></div>
       </div>
     </div>
@@ -754,10 +843,10 @@ ul{padding-left:24px}li{margin:6px 0}
       <g><rect x="226" y="242" width="180" height="52" rx="11" fill="#fffbeb" stroke="#d97706" stroke-width="2"/><text x="316" y="274" fill="#b45309">③ 자주 씹힘</text></g>
       <g><rect x="492" y="36" width="214" height="52" rx="11" fill="#1e3a8a"/><text x="599" y="68" fill="#fff">며칠 뒤 처음처럼</text></g>
       <g><rect x="492" y="139" width="214" height="52" rx="11" fill="#1e3a8a"/><text x="599" y="171" fill="#fff">새 얘기로 리셋</text></g>
-      <g><rect x="492" y="242" width="214" height="52" rx="11" fill="#2563eb"/><text x="599" y="274" fill="#fff">만남으로 전환</text></g>
+      <g><rect x="492" y="242" width="214" height="52" rx="11" fill="#2563eb"/><text x="599" y="274" fill="#fff">새 얘기 + 빠른 전화</text></g>
     </g>
   </svg>
-  <p class="muted" style="margin-top:8px;text-align:center;font-size:14px">예시 — ① "안녕하세요 ㅋㅋ 그날 그분이에요" · ② "어제 그 카페 결국 가봤어요" · ③ "톡만 하다 끝나겠다, 담주에 봐요"</p>
+  <p class="muted" style="margin-top:8px;text-align:center;font-size:14px">예시 — ① "안녕하세요 ㅋㅋ 그날 그분이에요" · ② "어제 그 카페 결국 가봤어요" · ③ 새 소재 던지고 "잠깐 3분만 통화돼요?"</p>
 </section>
 
 <section class="slide">
@@ -782,7 +871,7 @@ ul{padding-left:24px}li{margin:6px 0}
   <div class="box key" style="margin-top:24px;text-align:left">
     <span class="lbl">명분 5선</span>우연히 본 것 · 계절·날씨 · 공통 관심사 · 가벼운 질문 · 그 사람 관련
   </div>
-  <p class="muted">방금 떠오른 듯 툭 — 어제도 대화하던 사이처럼.</p>
+  <p class="muted">방금 떠오른 듯 툭 — 어제도 대화하던 사이처럼. <b style="color:var(--purple)">✍ 워크북 PART 1</b></p>
 </section>
 
 <section class="slide center">
@@ -802,6 +891,7 @@ ul{padding-left:24px}li{margin:6px 0}
   <span class="tag">5강</span>
   <p class="serif divider-title" style="margin-top:24px">대화 운영 — 답을 받은 뒤가 진짜다</p>
   <p class="big muted" style="margin-top:18px">단답 · 감정 입히기 · 받아치기 · 텐션 · 놀 거리 · 캐치볼</p>
+  <p class="muted" style="margin-top:12px">대화엔 <b>온도</b>가 있다 — 데우거나, 식거나. 이 강은 '데우는 법'이다.</p>
 </section>
 
 <section class="slide center">
@@ -821,23 +911,77 @@ ul{padding-left:24px}li{margin:6px 0}
 <section class="slide">
   <p class="kicker">카톡 = 턴제 게임</p>
   <h2 class="head">카톡은 <b>턴제 게임</b>이다</h2>
-  <p class="muted">메시지 하나가 한 '수'. 내 턴에 한 수 두고 넘기면 상대 턴이 온다. 연타로 턴을 뺏으면 게임이 깨진다.</p>
-  <svg viewBox="0 0 1120 350" style="width:100%;height:auto;margin-top:4px" font-family="Pretendard,sans-serif" text-anchor="middle">
-    <defs><marker id="ah2" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#94a3b8"/></marker></defs>
-    <rect x="130" y="105" width="300" height="150" rx="18" fill="#2563eb"/>
-    <text x="280" y="165" fill="#fff" font-size="27" font-weight="800">나의 턴</text>
-    <text x="280" y="200" fill="#dbeafe" font-size="16">메시지 하나 = 한 수</text>
-    <text x="280" y="226" fill="#dbeafe" font-size="16">두고 바로 넘긴다</text>
-    <rect x="690" y="105" width="300" height="150" rx="18" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="2"/>
-    <text x="840" y="165" fill="#1a1a1a" font-size="27" font-weight="800">상대의 턴</text>
-    <text x="840" y="200" fill="#6b7280" font-size="16">내가 둘 수 없는 시간</text>
-    <text x="840" y="226" fill="#6b7280" font-size="16">올 때까지 기다린다</text>
-    <path d="M430,145 C545,85 575,85 690,145" stroke="#94a3b8" stroke-width="2.5" fill="none" marker-end="url(#ah2)"/>
-    <text x="560" y="74" fill="#1e3a8a" font-size="16" font-weight="700">① 한 수 두고 넘긴다</text>
-    <path d="M690,215 C575,275 545,275 430,215" stroke="#94a3b8" stroke-width="2.5" fill="none" marker-end="url(#ah2)"/>
-    <text x="560" y="305" fill="#6b7280" font-size="16" font-weight="700">② 올 때까지 기다린다 (재촉 ✕)</text>
-  </svg>
-  <div class="box bad" style="margin-top:6px"><span class="lbl">✕ 반칙</span>내 턴에 연타(답 없는데 또, 또) — 턴을 뺏는 순간 상대는 게임을 끈다. 좋은 수일수록 아껴서 한 번에.</div>
+  <div style="display:flex;gap:34px;align-items:center;margin-top:10px">
+    <div style="flex:0 0 588px">
+      <div class="pk-screen" id="pkScreen">
+        <span class="pk-badge">내 턴 ▶</span>
+        <svg class="pk-svg" viewBox="0 0 320 176" role="img" aria-label="야생의 여자가 나타났다">
+          <ellipse cx="238" cy="88" rx="62" ry="14" fill="#cfe3ba"/>
+          <ellipse cx="74" cy="152" rx="72" ry="16" fill="#cfe3ba"/>
+          <g transform="translate(150,40)">
+            <rect x="-6" y="-13" width="96" height="23" rx="6" fill="#fff" stroke="#384c6b" stroke-width="2"/>
+            <text x="2" y="4" font-size="12" font-weight="800" fill="#384c6b" font-family="ui-monospace,monospace">호감</text>
+            <g transform="translate(36,-1)">
+              <circle id="pkg0" cx="0" cy="0" r="4.5" fill="#e5e5e5" stroke="#384c6b" stroke-width="1.4"/>
+              <circle id="pkg1" cx="13" cy="0" r="4.5" fill="#e5e5e5" stroke="#384c6b" stroke-width="1.4"/>
+              <circle id="pkg2" cx="26" cy="0" r="4.5" fill="#e5e5e5" stroke="#384c6b" stroke-width="1.4"/>
+              <circle id="pkg3" cx="39" cy="0" r="4.5" fill="#e5e5e5" stroke="#384c6b" stroke-width="1.4"/>
+              <circle id="pkg4" cx="52" cy="0" r="4.5" fill="#e5e5e5" stroke="#384c6b" stroke-width="1.4"/>
+            </g>
+          </g>
+          <g transform="translate(206,24)"><g class="pk-wild">
+            <g class="pk-spk" fill="#ffd23b">
+              <path d="M-6,6 l2,5 l5,2 l-5,2 l-2,5 l-2,-5 l-5,-2 l5,-2 z"/>
+              <path d="M64,-4 l1.6,4 l4,1.6 l-4,1.6 l-1.6,4 l-1.6,-4 l-4,-1.6 l4,-1.6 z"/>
+            </g>
+            <path d="M8,12 Q6,3 30,3 Q54,3 52,12 L54,52 Q52,60 46,55 L46,27 Q30,21 14,27 L14,55 Q8,60 6,52 Z" fill="#5b3b28"/>
+            <rect x="16" y="9" width="28" height="26" rx="11" fill="#ffdcc2"/>
+            <path d="M14,15 Q16,5 30,5 Q44,5 46,15 Q40,10 30,11 Q20,10 14,15 Z" fill="#6a4530"/>
+            <ellipse cx="24" cy="22" rx="2.6" ry="3.4" fill="#2a2a2a"/>
+            <ellipse cx="36" cy="22" rx="2.6" ry="3.4" fill="#2a2a2a"/>
+            <circle cx="25" cy="21" r="0.9" fill="#fff"/><circle cx="37" cy="21" r="0.9" fill="#fff"/>
+            <rect x="18" y="26" width="5" height="3" rx="1.5" fill="#ff9db0"/>
+            <rect x="37" y="26" width="5" height="3" rx="1.5" fill="#ff9db0"/>
+            <path d="M26,29 Q30,32 34,29" stroke="#c2564f" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+            <path d="M18,35 L42,35 L50,63 L10,63 Z" fill="#ff6a8a"/>
+            <path d="M18,35 L42,35 L44,43 L16,43 Z" fill="#ff85a1"/>
+            <rect x="10" y="37" width="6" height="16" rx="3" fill="#ffdcc2"/>
+            <rect x="44" y="37" width="6" height="16" rx="3" fill="#ffdcc2"/>
+            <g transform="translate(58,18)"><path class="pk-heart" d="M0,3 C0,-2 7,-2 7,3 C7,-2 14,-2 14,3 C14,8 7,12 7,13 C7,12 0,8 0,3 Z" fill="#ff3b5c"/></g>
+          </g></g>
+          <g transform="translate(38,94)"><g class="pk-me">
+            <path d="M6,32 Q10,18 34,18 Q58,18 62,32 L64,60 L4,60 Z" fill="#2f4260"/>
+            <path d="M6,32 Q10,18 34,18 Q58,18 62,32 L62,36 L6,36 Z" fill="#3a5075"/>
+            <rect x="20" y="8" width="28" height="16" rx="7" fill="#3a2a1e"/>
+            <path d="M17,12 Q17,0 34,0 Q51,0 51,12 Q34,8 17,12 Z" fill="#e23b3b"/>
+            <rect x="16" y="11" width="36" height="4" rx="2" fill="#c62f2f"/>
+            <circle cx="34" cy="3" r="2.4" fill="#fff"/>
+            <rect x="52" y="22" width="8" height="20" rx="4" fill="#3a5075" transform="rotate(18 56 32)"/>
+            <g transform="translate(61,7) rotate(12)">
+              <rect x="0" y="0" width="16" height="27" rx="3" fill="#2a2a2a"/>
+              <rect x="1.6" y="1.6" width="12.8" height="23.8" rx="2" fill="#ffe400"/>
+              <rect x="3" y="4.5" width="10" height="3" rx="1.5" fill="#fff"/>
+              <rect x="3" y="10" width="7" height="3" rx="1.5" fill="#fff"/>
+              <rect x="3" y="15.5" width="9" height="3" rx="1.5" fill="#fff"/>
+            </g>
+          </g></g>
+        </svg>
+        <div class="pk-flash"></div>
+        <div class="pk-dbox">
+          <p><span id="pkt1"></span><span id="pkbrk"></span><span id="pkt2"></span><span class="pk-cur blink" id="pkcur"></span></p>
+          <span class="pk-arw" id="pkarw">▼</span>
+        </div>
+      </div>
+    </div>
+    <div style="flex:1">
+      <p class="muted" style="margin-bottom:18px">메시지 하나가 한 '수'. 내 턴에 한 수 두고 넘기면, 상대 턴이 온다.</p>
+      <div class="flow" style="flex-direction:column;align-items:stretch;gap:12px;margin:0">
+        <span class="step" style="text-align:left"><b>① 내 턴</b> — 한 수 두고 바로 넘긴다</span>
+        <span class="step" style="text-align:left"><b>② 상대 턴</b> — 올 때까지 기다린다</span>
+      </div>
+      <div class="box bad" style="margin-top:20px"><span class="lbl">✕ 반칙</span>답 없는데 또, 또 — 연타로 턴을 뺏는 순간 상대는 게임을 끈다. 좋은 수일수록 아껴서 한 번에.</div>
+    </div>
+  </div>
 </section>
 
 <section class="slide">
@@ -851,6 +995,7 @@ ul{padding-left:24px}li{margin:6px 0}
     <tr><td><b>③ 궁금증</b></td><td>다 말하지 않고 한 칸 비워서, 상대가 묻고 싶게 만든다</td></tr>
     <tr><td><b>④ 티키타카</b></td><td>짧게 자주 주고받는 리듬으로 갈아탄다</td></tr>
   </table>
+  <div class="box psych" style="margin-top:14px"><span class="lbl">💡 왜 통할까</span>단답에 장문으로 답하면 '나는 매여 있다'는 신호 — <b>값이 떨어진다.</b> 가볍게 받으면 여유가 값을 지키고, 데워지는 건 그다음이다.</div>
 </section>
 
 <section class="slide">
@@ -859,23 +1004,61 @@ ul{padding-left:24px}li{margin:6px 0}
   <div class="ktc" style="margin-top:14px">
     <div class="kt"><div class="kt-head">‹ 민지</div><div class="kt-body">
       <div class="kt-row kt-her"><div class="kt-av">🙂</div><div class="kt-wrap"><div class="kt-msg">ㅋㅋ</div></div></div>
-      <div class="kt-row r kt-me"><div class="kt-wrap"><div class="kt-msg">방금 답 5초 기다린 거 비밀로 해주세요</div></div></div>
+      <div class="kt-row r kt-me"><div class="kt-wrap"><div class="kt-msg">나 방금 이 답장 세 번 고쳐 쓴 거 티 안 나죠? ㅋㅋ</div></div></div>
       <div class="kt-row kt-her"><div class="kt-av">😆</div><div class="kt-wrap"><div class="kt-msg">ㅋㅋㅋㅋ 뭐예요</div></div></div>
       <div class="kt-row r kt-me"><div class="kt-wrap"><div class="kt-msg">오늘 회사에서 어이없는 일 있었는데</div></div></div>
       <div class="kt-row kt-her"><div class="kt-av">🙂</div><div class="kt-wrap"><div class="kt-msg">뭔데요?</div></div></div>
-      <div class="kt-row r kt-me"><div class="kt-wrap"><div class="kt-msg">부장님이 회의 끝나고 "그 안건이 뭐였죠" 함 ㅋㅋ</div></div></div>
+      <div class="kt-row r kt-me"><div class="kt-wrap"><div class="kt-msg">부장님이 회의 끝나고 "그 안건이 뭐였죠" 하더라고요 ㅋㅋ</div></div></div>
       <div class="kt-row kt-her"><div class="kt-av">😂</div><div class="kt-wrap"><div class="kt-msg">ㅋㅋㅋㅋ 미친 진짜요?</div></div></div>
     </div></div>
     <div class="ptpanel">
       <p class="lead">각 줄이 어느 단계?</p>
       <div class="ptlist">
-        <div class="it"><b>① 힘 빼기</b> — "5초 기다린 거 비밀" 셀프디스</div>
+        <div class="it"><b>① 힘 빼기</b> — "세 번 고쳐 쓴 거 티 안 나죠?" 셀프디스</div>
         <div class="it"><b>② 화제 선점</b> — "어이없는 일 있었는데"</div>
         <div class="it"><b>③ 궁금증</b> — 다 말 안 함 → 상대가 "뭔데요?"</div>
         <div class="it"><b>④ 티키타카</b> — "미친 진짜요?" 리듬 시작</div>
       </div>
     </div>
   </div>
+</section>
+
+<section class="slide">
+  <p class="kicker">무엇을 물어볼까</p>
+  <h2 class="head">질문에도 <b>허들</b>이 있다 — 사다리처럼</h2>
+  <p class="muted">낮은 것부터 한 칸씩. 처음 본 사람에게 연애관부터는 부담, 며칠째 이름·나이만 맴돌면 정체.</p>
+  <table style="margin-top:16px">
+    <tr><th style="width:160px">단계</th><th>물어볼 것 (허들 낮음 → 높음)</th></tr>
+    <tr><td><b>1단계</b><br><span style="color:var(--muted);font-size:15px">첫 대화</span></td><td>이름 · 나이 · 사는 곳 <b>"이 근처 자주 와요?"</b> · 하는 일 <b>"요즘 바빠요?"</b></td></tr>
+    <tr><td><b>2단계</b><br><span style="color:var(--muted);font-size:15px">두세 번 뒤</span></td><td>취미·주말 <b>"주말엔 뭐 해요?"</b> · 좋아하는 것 · 요즘 빠진 것 · 만나는 스타일</td></tr>
+    <tr><td><b>3단계</b><br><span style="color:var(--muted);font-size:15px">편해진 뒤</span></td><td>하루 패턴·연락 편한 때 · 연애관(가볍게) · 가족 · 계획·가치관</td></tr>
+  </table>
+  <div class="box key" style="margin-top:16px"><span class="lbl">핵심</span>이름·나이만 대놓고 묻고, 나머지는 <b>대화 소재로 흘러나오게</b>. 한 번에 하나씩, 답엔 <b>리액션 먼저</b>.</div>
+</section>
+
+<section class="slide">
+  <p class="kicker">캐치볼 · 어떻게 물을까</p>
+  <h2 class="head">질문만 던지면 <b>취조</b>가 된다</h2>
+  <div class="kt2" style="margin-top:20px">
+    <div class="col b">
+      <p class="tit">✕ 취조형</p>
+      <div class="kt"><div class="kt-head">‹ 상대</div><div class="kt-body">
+        <div class="kt-row r kt-me"><div class="kt-wrap"><div class="kt-msg">주말에 뭐 했어요?</div></div></div>
+        <div class="kt-row kt-her"><div class="kt-av">🙂</div><div class="kt-wrap"><div class="kt-msg">그냥 집에 있었어요</div></div></div>
+        <div class="kt-row r kt-me"><div class="kt-wrap"><div class="kt-msg">아 그렇구나… 평소엔 뭐 하세요?</div></div></div>
+      </div></div>
+      <p class="cap">질문 → 답 → 질문 — 상대만 계속 일한다</p>
+    </div>
+    <div class="col g">
+      <p class="tit">✓ 캐치볼형</p>
+      <div class="kt"><div class="kt-head">‹ 상대</div><div class="kt-body">
+        <div class="kt-row r kt-me"><div class="kt-wrap"><div class="kt-msg">나 주말에 등산 갔다가 다리 풀려서 고생 ㅋㅋ</div></div></div>
+        <div class="kt-row kt-her"><div class="kt-av">😆</div><div class="kt-wrap"><div class="kt-msg">ㅋㅋㅋ 어디 갔는데요?</div></div></div>
+      </div></div>
+      <p class="cap">내 얘기 먼저 → 상대가 먼저 물어온다 (역할 역전)</p>
+    </div>
+  </div>
+  <div class="box psych" style="margin-top:16px"><span class="lbl">💡 왜 통할까</span>내가 한 겹 열면 상대도 한 겹 연다. 질문만 던지면 이 주고받기가 없어 대화가 굳는다.</div>
 </section>
 
 <section class="slide">
@@ -897,7 +1080,7 @@ ul{padding-left:24px}li{margin:6px 0}
       <div class="kt"><div class="kt-head">‹ 상대</div><div class="kt-body">
         <div class="kt-row kt-her"><div class="kt-av">🙂</div><div class="kt-wrap"><div class="kt-msg">간호사예요</div></div></div>
         <div class="kt-row r kt-me"><div class="kt-wrap"><div class="kt-msg">헐 밤샘 근무도 해요? 그거 사람 할 짓 아니던데 ㅋㅋ</div></div></div>
-        <div class="kt-row kt-her"><div class="kt-av">😆</div><div class="kt-wrap"><div class="kt-msg">ㅋㅋㅋ 나이트 뛰면 진짜 좀비됨</div></div></div>
+        <div class="kt-row kt-her"><div class="kt-av">😆</div><div class="kt-wrap"><div class="kt-msg">ㅋㅋㅋ 나이트 뛰면 진짜 좀비돼요</div></div></div>
       </div></div>
       <p class="cap">"좀비됨" 같은 디테일이 흘러나오며 온도가 생긴다</p>
     </div>
@@ -912,7 +1095,7 @@ ul{padding-left:24px}li{margin:6px 0}
     <div class="col b">
       <p class="tit">✕ 포인트 흘리기</p>
       <div class="kt"><div class="kt-head">‹ 그분</div><div class="kt-body">
-        <div class="kt-row kt-her"><div class="kt-av">🙂</div><div class="kt-wrap"><div class="kt-msg">어제 3시간 옷 골랐는데 결국 입던 거 입고 나감 ㅋㅋ</div></div></div>
+        <div class="kt-row kt-her"><div class="kt-av">🙂</div><div class="kt-wrap"><div class="kt-msg">어제 3시간 옷 골랐는데 결국 입던 거 입고 나갔어요 ㅋㅋ</div></div></div>
         <div class="kt-row r kt-me"><div class="kt-wrap"><div class="kt-msg">아 옷 고르는 거 어렵죠 ㅎㅎ 그래서 어디 갔어요?</div></div></div>
       </div></div>
       <p class="cap">자학 개그(멍석)를 영혼 없는 공감으로 뭉갬</p>
@@ -920,9 +1103,9 @@ ul{padding-left:24px}li{margin:6px 0}
     <div class="col g">
       <p class="tit">✓ 포인트 잡아 되받기</p>
       <div class="kt"><div class="kt-head">‹ 그분</div><div class="kt-body">
-        <div class="kt-row kt-her"><div class="kt-av">🙂</div><div class="kt-wrap"><div class="kt-msg">어제 3시간 옷 골랐는데 결국 입던 거 입고 나감 ㅋㅋ</div></div></div>
+        <div class="kt-row kt-her"><div class="kt-av">🙂</div><div class="kt-wrap"><div class="kt-msg">어제 3시간 옷 골랐는데 결국 입던 거 입고 나갔어요 ㅋㅋ</div></div></div>
         <div class="kt-row r kt-me"><div class="kt-wrap"><div class="kt-msg">ㅋㅋㅋ 3시간의 결론이 평소 그 옷이라니</div></div></div>
-        <div class="kt-row kt-her"><div class="kt-av">😆</div><div class="kt-wrap"><div class="kt-msg">ㅋㅋㅋ 내 인생 요약임</div></div></div>
+        <div class="kt-row kt-her"><div class="kt-av">😆</div><div class="kt-wrap"><div class="kt-msg">ㅋㅋㅋ 내 인생 요약이에요</div></div></div>
       </div></div>
       <p class="cap">흘린 공을 콕 집으니 둘만의 장난으로 굴러간다</p>
     </div>
@@ -947,7 +1130,7 @@ ul{padding-left:24px}li{margin:6px 0}
       <p class="tit">✓ 텐션 맞추기</p>
       <div class="kt"><div class="kt-head">‹ 그분</div><div class="kt-body">
         <div class="kt-row kt-her"><div class="kt-av">🤩</div><div class="kt-wrap"><div class="kt-msg">헐 대박!!! 티켓팅 성공했어요!!! ㅠㅠㅠㅠ</div></div></div>
-        <div class="kt-row r kt-me"><div class="kt-wrap"><div class="kt-msg">헐 진짜요?? 그거 피켓팅이라던데 손 떨려서 어떻게 잡음 ㅋㅋ</div></div></div>
+        <div class="kt-row r kt-me"><div class="kt-wrap"><div class="kt-msg">헐 진짜요?? 그거 피켓팅이라던데 손 떨려서 어떻게 잡아요 ㅋㅋ</div></div></div>
         <div class="kt-row kt-her"><div class="kt-av">😆</div><div class="kt-wrap"><div class="kt-msg">ㅠㅠ 광클했어요 손가락 빠지는 줄</div></div></div>
       </div></div>
       <p class="cap">같이 올라타니 "후기 보내줄게요"까지 먼저 꺼낸다</p>
@@ -1084,31 +1267,6 @@ ul{padding-left:24px}li{margin:6px 0}
 </section>
 
 <section class="slide">
-  <p class="kicker">캐치볼</p>
-  <h2 class="head">질문만 던지면 <b>취조</b>가 된다</h2>
-  <div class="kt2" style="margin-top:20px">
-    <div class="col b">
-      <p class="tit">✕ 취조형</p>
-      <div class="kt"><div class="kt-head">‹ 상대</div><div class="kt-body">
-        <div class="kt-row r kt-me"><div class="kt-wrap"><div class="kt-msg">주말에 뭐 했어요?</div></div></div>
-        <div class="kt-row kt-her"><div class="kt-av">🙂</div><div class="kt-wrap"><div class="kt-msg">그냥 집에 있었어요</div></div></div>
-        <div class="kt-row r kt-me"><div class="kt-wrap"><div class="kt-msg">아 그렇구나… 평소엔 뭐 하세요?</div></div></div>
-      </div></div>
-      <p class="cap">질문 → 답 → 질문 — 상대만 계속 일한다</p>
-    </div>
-    <div class="col g">
-      <p class="tit">✓ 캐치볼형</p>
-      <div class="kt"><div class="kt-head">‹ 상대</div><div class="kt-body">
-        <div class="kt-row r kt-me"><div class="kt-wrap"><div class="kt-msg">나 주말에 등산 갔다가 다리 풀려서 고생 ㅋㅋ</div></div></div>
-        <div class="kt-row kt-her"><div class="kt-av">😆</div><div class="kt-wrap"><div class="kt-msg">ㅋㅋㅋ 어디 갔는데요?</div></div></div>
-      </div></div>
-      <p class="cap">내 얘기 먼저 → 상대가 먼저 물어온다 (역할 역전)</p>
-    </div>
-  </div>
-  <div class="box psych" style="margin-top:16px"><span class="lbl">💡 왜 통할까</span>내가 한 겹 열면 상대도 한 겹 연다. 질문만 던지면 이 주고받기가 없어 대화가 굳는다.</div>
-</section>
-
-<section class="slide">
   <p class="kicker">사진으로 대화</p>
   <h2 class="head">사진 한 장 = 얘깃거리 <b>열 개</b></h2>
   <p class="muted">막힐 때 가장 강한 무기. "맛있겠다" 한마디로 끝내지 말고 디테일을 잡는다.</p>
@@ -1116,7 +1274,7 @@ ul{padding-left:24px}li{margin:6px 0}
     <div class="kt"><div class="kt-head">‹ 지수</div><div class="kt-body">
       <div class="kt-row kt-her"><div class="kt-av">🍜</div><div class="kt-wrap"><div class="kt-msg">[국밥 사진] 오늘 점심 ㅎㅎ</div></div></div>
       <div class="kt-row r kt-me"><div class="kt-wrap"><div class="kt-msg">못 참고 벌써 한 입 먹었네 ㅋㅋ 단무지는 어디 갔어요</div></div></div>
-      <div class="kt-row kt-her"><div class="kt-av">😋</div><div class="kt-wrap"><div class="kt-msg">헐 들켰다 ㅋㅋㅋ 단무지 추가 시킴</div></div></div>
+      <div class="kt-row kt-her"><div class="kt-av">😋</div><div class="kt-wrap"><div class="kt-msg">헐 들켰다 ㅋㅋㅋ 단무지 추가 시켰어요</div></div></div>
     </div></div>
   </div>
   <table style="margin-top:18px">
@@ -1129,17 +1287,17 @@ ul{padding-left:24px}li{margin:6px 0}
 
 <section class="slide">
   <p class="kicker">★ 4기법 통합 · 7턴 실전</p>
-  <h2 class="head">미지근한 "안녕"이 <b>"같이 찍을 일"</b>까지</h2>
+  <h2 class="head">미지근한 "안녕"이 <b>약속 직전</b>까지</h2>
   <div class="ktc" style="margin-top:6px">
     <div class="kt"><div class="kt-head">‹ 그분</div><div class="kt-body">
       <div class="kt-row kt-her"><div class="kt-av">🙂</div><div class="kt-wrap"><div class="kt-msg">안녕하세요</div></div></div>
       <div class="kt-row r kt-me"><div class="kt-wrap"><div class="kt-msg">프로필 등산 사진, 진짜 다니시는 거예요 아니면 그날만 끌려간 거예요 ㅋㅋ</div></div></div>
       <div class="kt-row kt-her"><div class="kt-av">😆</div><div class="kt-wrap"><div class="kt-msg">ㅋㅋㅋ 한 달에 한 번은 가요</div></div></div>
       <div class="kt-row r kt-me"><div class="kt-wrap"><div class="kt-msg">오 의외다 인스타용인 줄 ㅋㅋ 근데 각도가 너무 프로던데</div></div></div>
-      <div class="kt-row kt-her"><div class="kt-av">🙂</div><div class="kt-wrap"><div class="kt-msg">헐 각도는 진심임 ㅋㅋ</div></div></div>
-      <div class="kt-row r kt-me"><div class="kt-wrap"><div class="kt-msg">각도에 진심인 사람… 같이 찍으면 내가 다 묻히겠는데</div></div></div>
-      <div class="kt-row kt-her"><div class="kt-av">😆</div><div class="kt-wrap"><div class="kt-msg">ㅋㅋㅋ 그건 책임 못 짐</div></div></div>
-      <div class="kt-row r kt-me"><div class="kt-wrap"><div class="kt-msg">책임 못 진다는 건 같이 찍을 일이 생긴다는 뜻으로 들을게요</div></div></div>
+      <div class="kt-row kt-her"><div class="kt-av">🙂</div><div class="kt-wrap"><div class="kt-msg">헐 각도는 진심이에요 ㅋㅋ</div></div></div>
+      <div class="kt-row r kt-me"><div class="kt-wrap"><div class="kt-msg">각도에 진심인 사람… 같이 찍으면 나만 묻히겠는데</div></div></div>
+      <div class="kt-row kt-her"><div class="kt-av">😆</div><div class="kt-wrap"><div class="kt-msg">ㅋㅋㅋ 그건 알아서 잘 찍으세요</div></div></div>
+      <div class="kt-row r kt-me"><div class="kt-wrap"><div class="kt-msg">나중에 등산 갈 때 각도 좀 전수해줘요 ㅋㅋ</div></div></div>
     </div></div>
     <div class="ptpanel">
       <p class="lead">어느 기법이 작동했나</p>
@@ -1149,6 +1307,7 @@ ul{padding-left:24px}li{margin:6px 0}
         <div class="it"><b>받아치기</b> — 흘린 "인스타용"을 "각도 프로"로 되받음</div>
         <div class="it"><b>미러링+여유</b> — ㅋㅋ에 맞춰 셀프디스, 약속 씨앗만 심음</div>
       </div>
+      <p style="font-size:14px;color:var(--purple);font-weight:800;margin-top:12px;line-height:1.45">💡 멘트가 아니라 <b>균형</b> — 주도(내 화제)+여유(셀프디스)가 값을 지킨다</p>
     </div>
   </div>
 </section>
@@ -1158,7 +1317,7 @@ ul{padding-left:24px}li{margin:6px 0}
   <h2 class="head" style="margin-top:20px">방금 받은 단답에 '놀 거리' 하나 만들어 던지기</h2>
   <p class="big muted">최근 받은 단답("ㅋㅋ" "넵")을 떠올리고 — 추측 게임 / 밸런스 게임 / 별명 / 떡밥 중 하나를 골라 답장을 써보세요.</p>
   <div class="selfcheck">
-    <p class="sc-lbl">✅ 던지기 전 셀프체크</p>
+    <p class="sc-lbl">✅ 던지기 전 셀프체크 <span style="color:var(--muted);font-weight:600;font-size:14px">· 워크북 PART 1</span></p>
     <div class="sc-item">단답을 받아 새 '놀 거리'로 화제를 넘겼나? (재질문 ✕)</div>
     <div class="sc-item">상대가 예/아니오로도 답할 만큼 가벼운가?</div>
     <div class="sc-item">내 생각·반응이 한 스푼 섞였나? (취조 ✕)</div>
@@ -1194,12 +1353,133 @@ ul{padding-left:24px}li{margin:6px 0}
       <p class="tit">✓ 매력 버전</p>
       <div class="kt"><div class="kt-head">‹ 민지</div><div class="kt-body">
         <div class="kt-row kt-her"><div class="kt-av">🙂</div><div class="kt-wrap"><div class="kt-msg">주말에 뭐 했어요?</div></div></div>
-        <div class="kt-row r kt-me"><div class="kt-wrap"><div class="kt-msg">침대랑 한 몸 되는 수련 했어요 ㅋㅋ 거의 도 닦음</div></div></div>
+        <div class="kt-row r kt-me"><div class="kt-wrap"><div class="kt-msg">침대랑 한 몸 되는 수련 했어요 ㅋㅋ 거의 도 닦았어요</div></div></div>
         <div class="kt-row kt-her"><div class="kt-av">🙂</div><div class="kt-wrap"><div class="kt-msg">ㅋㅋㅋㅋ뭐예요 그게</div></div></div>
       </div></div>
       <p class="cap">같은 정보에 '온도 한 스푼'을 얹어서 던진다.</p>
     </div>
   </div>
+</section>
+
+<section class="slide">
+  <p class="kicker">말투 · 카톡의 표정</p>
+  <h2 class="head">같은 <b>"네"</b>도 다르게 들린다</h2>
+  <p class="muted">카톡엔 표정도 목소리도 없다. 그 표정을 글자로 대신 그리는 게 말투다.</p>
+  <div class="kt2" style="margin-top:18px">
+    <div class="col b">
+      <p class="tit">✕ 온도 0</p>
+      <div class="kt"><div class="kt-head">‹ 상대</div><div class="kt-body">
+        <div class="kt-row kt-her"><div class="kt-av">🙂</div><div class="kt-wrap"><div class="kt-msg">내일 2시에 볼까요?</div></div></div>
+        <div class="kt-row r kt-me"><div class="kt-wrap"><div class="kt-msg">네.</div></div></div>
+      </div></div>
+      <p class="cap">마침표 하나에 '화났나?' 싶어진다 — 벽</p>
+    </div>
+    <div class="col g">
+      <p class="tit">✓ 온도 한 방울</p>
+      <div class="kt"><div class="kt-head">‹ 상대</div><div class="kt-body">
+        <div class="kt-row kt-her"><div class="kt-av">🙂</div><div class="kt-wrap"><div class="kt-msg">내일 2시에 볼까요?</div></div></div>
+        <div class="kt-row r kt-me"><div class="kt-wrap"><div class="kt-msg">넵 좋아요 ㅋㅋ</div></div></div>
+      </div></div>
+      <p class="cap">같은 승낙, 온도만 정반대</p>
+    </div>
+  </div>
+  <div class="box psych" style="margin-top:16px"><span class="lbl">💡 왜 통할까</span>텍스트엔 표정이 없어 뇌가 빈자리를 채운다 — 애매하면 <b>나쁜 쪽으로</b>. 말투 마커가 그 자리를 대신 채워 오해를 지운다.</div>
+</section>
+
+<section class="slide">
+  <p class="kicker">말투 · 온도 조절</p>
+  <h2 class="head">온도를 만드는 <b>작은 것들</b></h2>
+  <p class="muted">거창한 기술이 아니다. 방금 보낸 한 줄이 어떤 표정으로 도착할지 상상해보라.</p>
+  <table style="margin-top:16px">
+    <tr><th style="width:190px">요소</th><th>상대가 받는 느낌</th></tr>
+    <tr><td><b>ㅋㅋ · ㅎㅎ</b></td><td>웃는 표정 — 딱딱함을 녹인다</td></tr>
+    <tr><td><b>마침표 (.)</b></td><td>"네."는 차갑거나 화난 걸로 읽힌다</td></tr>
+    <tr><td><b>물결 (~) · 느낌표 (!)</b></td><td>부드러움 · 반가움 · 에너지</td></tr>
+    <tr><td><b>이모티콘</b></td><td>감정의 자막 — 타이밍·절제가 전부</td></tr>
+  </table>
+  <div class="box key" style="margin-top:16px"><span class="lbl">핵심 · 3원리</span>① 밋밋한 답엔 <b>온도 한 방울</b> · ② <b>상대 말투에 맞춤</b>(담백엔 담백) · ③ <b>과유불급</b> — ㅋㅋㅋㅋ 남발도 마침표 단답도 아닌 그 사이.</div>
+</section>
+
+<section class="slide">
+  <p class="kicker">말투 · 미러링</p>
+  <h2 class="head">상대 말투에 <b>맞춰라</b></h2>
+  <p class="muted">담백한 사람에겐 담백하게. 혼자 텐션 올리면 온도차만 커지고 '애쓰는 티'가 난다.</p>
+  <div class="kt2" style="margin-top:18px">
+    <div class="col b">
+      <p class="tit">✕ 혼자 텐션</p>
+      <div class="kt"><div class="kt-head">‹ 상대</div><div class="kt-body">
+        <div class="kt-row kt-her"><div class="kt-av">🙂</div><div class="kt-wrap"><div class="kt-msg">네 그날 괜찮아요</div></div></div>
+        <div class="kt-row r kt-me"><div class="kt-wrap"><div class="kt-msg">오오 진짜요?? ㅋㅋㅋㅋ 완전 좋아요!! 기대된다 ㅎㅎ</div></div></div>
+        <div class="kt-row kt-her"><div class="kt-av">🙂</div><div class="kt-wrap"><div class="kt-msg">아 넵ㅎㅎ</div></div></div>
+      </div></div>
+      <p class="cap">온도차가 그대로 드러난다</p>
+    </div>
+    <div class="col g">
+      <p class="tit">✓ 온도 맞추기</p>
+      <div class="kt"><div class="kt-head">‹ 상대</div><div class="kt-body">
+        <div class="kt-row kt-her"><div class="kt-av">🙂</div><div class="kt-wrap"><div class="kt-msg">네 그날 괜찮아요</div></div></div>
+        <div class="kt-row r kt-me"><div class="kt-wrap"><div class="kt-msg">좋아요 그럼 그날로 ㅋㅋ</div></div></div>
+        <div class="kt-row kt-her"><div class="kt-av">🙂</div><div class="kt-wrap"><div class="kt-msg">넵 그때 봬요</div></div></div>
+      </div></div>
+      <p class="cap">'이 사람 편하다'는 느낌</p>
+    </div>
+  </div>
+  <div class="box key" style="margin-top:16px"><span class="lbl">핵심</span>상대가 쓰는 ㅋㅋ 개수·호흡·길이를 <b>거울처럼</b> 따라가라. 맞추면 편안함이 생긴다.</div>
+</section>
+
+<section class="slide">
+  <p class="kicker">상대 유형별 · 건조한 T형</p>
+  <h2 class="head">단답은 <b>거절이 아니다</b></h2>
+  <p class="muted">논리·담백한 T형은 원래 톡이 건조하다. 감성으로 메우면 유치해 보인다 — 맞추되, 물 걸 던져라.</p>
+  <div class="kt2" style="margin-top:16px">
+    <div class="col b">
+      <p class="tit">✕ 감성 폭격</p>
+      <div class="kt"><div class="kt-head">‹ 상대</div><div class="kt-body">
+        <div class="kt-row r kt-me"><div class="kt-wrap"><div class="kt-msg">날씨 좋다 ㅋㅋㅋ 커피 국룰인데 ㅎㅎ 커피 좋아해요??</div></div></div>
+        <div class="kt-row kt-her"><div class="kt-av">🙂</div><div class="kt-wrap"><div class="kt-msg">네</div></div></div>
+        <div class="kt-row r kt-me"><div class="kt-wrap"><div class="kt-msg">헐 저도요!! ㅋㅋ 통하는 듯 ㅎㅎ</div></div></div>
+        <div class="kt-row kt-her"><div class="kt-av">🙂</div><div class="kt-wrap"><div class="kt-msg">ㅇㅇ</div></div></div>
+      </div></div>
+    </div>
+    <div class="col g">
+      <p class="tit">✓ 구체 + 위트 + 직진</p>
+      <div class="kt"><div class="kt-head">‹ 상대</div><div class="kt-body">
+        <div class="kt-row r kt-me"><div class="kt-wrap"><div class="kt-msg">원두 산미 vs 고소 어느 쪽이에요?</div></div></div>
+        <div class="kt-row kt-her"><div class="kt-av">🙂</div><div class="kt-wrap"><div class="kt-msg">고소요</div></div></div>
+        <div class="kt-row r kt-me"><div class="kt-wrap"><div class="kt-msg">역시. 산미파는 좀 걸러야 신뢰가 가요 ㅋㅋ</div></div></div>
+        <div class="kt-row kt-her"><div class="kt-av">😆</div><div class="kt-wrap"><div class="kt-msg">ㅋㅋ 편견 심하네</div></div></div>
+        <div class="kt-row r kt-me"><div class="kt-wrap"><div class="kt-msg">인정. 고소파는 검증됐으니 토요일 갈 자격 있어요</div></div></div>
+      </div></div>
+    </div>
+  </div>
+  <div class="box key" style="margin-top:14px"><span class="lbl">핵심</span>관심은 ㅋㅋ가 아니라 <b>답장 꾸준함·속도</b>로 읽어라. 계속 답한다는 것 자체가 초록불.</div>
+</section>
+
+<section class="slide">
+  <p class="kicker">상대 유형별 · 실전 분석</p>
+  <h2 class="head">진짜 ISTP를 <b>추측</b>으로 뚫다</h2>
+  <p class="muted">단답만 오던 ISTP. "뭐 좋아해요?"(취조) 대신 '추측'을 던지자, 틀렸는데도 상대가 스스로 말하기 시작했다.</p>
+  <div class="ktc" style="margin-top:10px">
+    <div class="kt"><div class="kt-head">‹ 손 흔드는 스카피 (ISTP)</div><div class="kt-body">
+      <div class="kt-row kt-her"><div class="kt-av">🙂</div><div class="kt-wrap"><div class="kt-msg">저 그냥 누워잇거나 넷플</div></div></div>
+      <div class="kt-row r kt-me"><div class="kt-wrap"><div class="kt-msg">넷플 볼 때 액션이나 스릴러 좋아할 거 같아요 로코보다</div></div></div>
+      <div class="kt-row kt-her"><div class="kt-av">😯</div><div class="kt-wrap"><div class="kt-msg">에? 저 스릴러 안좋아하는뎅</div></div></div>
+      <div class="kt-row r kt-me"><div class="kt-wrap"><div class="kt-msg">그럼 어떤 장르 좋아해여?</div></div></div>
+      <div class="kt-row kt-her"><div class="kt-av">🙂</div><div class="kt-wrap"><div class="kt-msg">재밌는고 좋아해여</div></div></div>
+      <div class="kt-row r kt-me"><div class="kt-wrap"><div class="kt-msg">ㅎㅎ 최근에 뭐 봤어용?</div></div></div>
+      <div class="kt-row kt-her"><div class="kt-av">📺</div><div class="kt-wrap"><div class="kt-msg">(드라마 링크를 먼저 보냄)</div></div></div>
+    </div></div>
+    <div class="ptpanel">
+      <p class="lead">줄마다 원리</p>
+      <div class="ptlist">
+        <div class="it"><b>추측 &gt; 질문</b> — "~좋아할 거 같아요"는 맞다/틀리다만 답하면 돼 부담 0</div>
+        <div class="it"><b>틀려도 이득</b> — 빗나가자 "에? 아닌데"로 스스로 정정</div>
+        <div class="it"><b>T형 본능</b> — 감정엔 안 열려도 틀린 팩트는 못 참는다</div>
+        <div class="it"><b>진전 신호</b> — 단답만 하던 상대가 먼저 드라마 링크</div>
+      </div>
+    </div>
+  </div>
+  <div class="box key" style="margin-top:12px"><span class="lbl">핵심</span>건조한 상대일수록 정보를 캐묻지 말고 <b>추측을 던져라</b>. 맞으면 통했고, 틀리면 상대가 정정하며 대화가 열린다.</div>
 </section>
 
 <section class="slide">
@@ -1214,9 +1494,10 @@ ul{padding-left:24px}li{margin:6px 0}
   </div>
   <div class="grid2">
     <div class="box good"><span class="lbl">큰 리액션</span>여: 어제 3시간 줄 서서 빵 샀어요<br><b>나: 헐 3시간요?? ㅋㅋㅋ 빵에 진심이신데</b></div>
-    <div class="box good"><span class="lbl">가벼운 장난</span>여: (강아지 사진)<br><b>나: 강아지가 주인 안 닮아서 다행이다 ㅋㅋ</b></div>
+    <div class="box good"><span class="lbl">가벼운 장난</span>여: (강아지 사진)<br><b>나: 강아지 표정이 딱 '우리 집사 또 시작이네' 하는데 ㅋㅋ</b></div>
   </div>
   <div class="box key"><span class="lbl">핵심</span>칭찬은 거리를 두는 말, 장난은 거리를 좁히는 말. 빵 터뜨리기보다 "얘랑 얘기하면 재밌다"는 느낌을 쌓아라.</div>
+  <div class="box psych"><span class="lbl">💡 왜 통할까</span>감정은 전염된다 — 내가 크게 웃으면 상대도 물든다. 큰 리액션은 '너랑 얘기하니 즐겁다'는 보상이고, 사람은 즐겁게 해주는 사람을 다시 찾는다.</div>
 </section>
 
 <section class="slide">
@@ -1229,7 +1510,7 @@ ul{padding-left:24px}li{margin:6px 0}
     <tr><td>상황 — 또 택배, 또 다이어트 선언</td><td>콤플렉스 — 학벌, 직업, 돈</td></tr>
     <tr><td>허당기 — 방금 한 오타, 길 잃은 썰</td><td>민감 — 가족, 종교, 정치</td></tr>
   </table>
-  <div class="box key"><span class="lbl">핵심</span>상대가 <b>같이 웃을 수 있으면</b> 장난, <b>상대만 아프면</b> 공격이다. 스스로 바꿀 수 있는 것만 건드려라.</div>
+  <div class="box key"><span class="lbl">핵심</span>상대가 <b>같이 웃을 수 있으면</b> 장난, <b>상대만 아프면</b> 공격이다. <b>신체</b>(키·몸무게·피부·얼굴)는 금지, <b>사진의 연출·구도·상황</b>은 허용 — 스스로 바꿀 수 있는 것만 건드려라.</div>
 </section>
 
 <section class="slide">
@@ -1257,15 +1538,16 @@ ul{padding-left:24px}li{margin:6px 0}
 </section>
 
 <section class="slide">
-  <p class="kicker">보너스 · 심화</p>
-  <h2 class="head">화술 4원리</h2>
-  <div class="grid2">
-    <div class="box good"><span class="lbl">① 극단값 — 크게</span>작게 말하지 않는다.<br><b>"3시간요?? 그건 빵이 아니라 트로피인데"</b></div>
-    <div class="box good"><span class="lbl">② 역발상 — 반대로</span>곧이곧대로 답 안 한다.<br><b>"키는 만나서 직접 재보는 게 정확해요"</b></div>
-    <div class="box good"><span class="lbl">③ 메타인지 — 상황을</span>우리 관계·상황을 짚는다.<br><b>"우리 벌써 일주일째 톡만 하는 거 알아요?"</b></div>
-    <div class="box good"><span class="lbl">④ 완급조절 — 지르고 빼기</span>지른 뒤 한 발 뺀다.<br><b>"오늘 좀 예쁘네… 라고 할 뻔 ㅋㅋ"</b></div>
+  <p class="kicker">화술 4원리 · 퀴즈</p>
+  <h2 class="head">이 네 멘트, <b>각각 어느 원리</b>일까?</h2>
+  <p class="muted">극단값 · 역발상 · 메타인지 · 완급조절 — 먼저 맞혀보세요. 답은 다음 장에서.</p>
+  <div class="grid2" style="margin-top:8px">
+    <div class="box key"><span class="lbl">A</span>"3시간요?? 그 빵 먹지 말고 액자에 넣어야죠 ㅋㅋ"</div>
+    <div class="box key"><span class="lbl">B</span>"키는 만나서 직접 재보는 게 정확해요"</div>
+    <div class="box key"><span class="lbl">C</span>"우리 벌써 일주일째 톡만 하는 거 알아요?"</div>
+    <div class="box key"><span class="lbl">D</span>"오늘 좀 예쁘네… 라고 할 뻔 ㅋㅋ"</div>
   </div>
-  <div class="box psych"><span class="lbl">💡 왜 통할까</span>넷 다 '예측을 벗어나는 것'. 단 과하면 독이라, 완급조절이 나머지를 잡아주는 안전장치다.</div>
+  <div class="box psych" style="margin-top:10px"><span class="lbl">💡 힌트</span>넷 다 '예측을 벗어나는 것'. 과하면 독이라, 하나(완급조절)가 나머지를 잡아주는 안전장치다.</div>
 </section>
 
 <section class="slide">
@@ -1275,7 +1557,7 @@ ul{padding-left:24px}li{margin:6px 0}
     <div class="box good">
       <span class="lbl">① 극단값 — 작게 말하지 않는다</span>
       평범한 리액션을 과장해 키운다. 작은 일도 크게 받아주면 상대가 신나서 더 푼다.
-      <div style="margin-top:10px;line-height:1.7"><span class="muted">✕ 밋밋</span> 아 오래 골랐네요<br><span style="color:var(--blue);font-weight:700">✓ 적용</span> 3시간요?? 그건 빵이 아니라 트로피인데 ㅋㅋ</div>
+      <div style="margin-top:10px;line-height:1.7"><span class="muted">✕ 밋밋</span> 아 오래 기다렸네요<br><span style="color:var(--blue);font-weight:700">✓ 적용</span> 3시간요?? 그 빵 먹지 말고 액자에 넣어야죠 ㅋㅋ</div>
     </div>
     <div class="box good">
       <span class="lbl">② 역발상 — 곧이곧대로 답 안 한다</span>
@@ -1302,31 +1584,6 @@ ul{padding-left:24px}li{margin:6px 0}
     </div>
   </div>
   <div class="box psych" style="margin-top:14px"><span class="lbl">💡 왜 완급조절이 안전장치</span>앞의 셋을 세게만 쓰면 느끼해진다. 지른 뒤 빼주는 완급조절이 그 과함을 잡아 '매력'으로 남긴다.</div>
-</section>
-
-<section class="slide">
-  <p class="kicker">★ 4원리 통합 · 실전</p>
-  <h2 class="head">텀블러 얘기 하나로 <b>네 원리가 다 돈다</b></h2>
-  <div class="ktc" style="margin-top:8px">
-    <div class="kt"><div class="kt-head">‹ 지수</div><div class="kt-body">
-      <div class="kt-row kt-her"><div class="kt-av">🥲</div><div class="kt-wrap"><div class="kt-msg">텀블러 깜빡하고 두고 와서 종일 카페서 사 마셨어요 ㅠㅠ</div></div></div>
-      <div class="kt-row r kt-me"><div class="kt-wrap"><div class="kt-msg">텀블러 두고 온 게 아니라 카페 매출 책임지러 가신 거네요</div></div></div>
-      <div class="kt-row kt-her"><div class="kt-av">😆</div><div class="kt-wrap"><div class="kt-msg">ㅋㅋㅋㅋ 뭐예요</div></div></div>
-      <div class="kt-row r kt-me"><div class="kt-wrap"><div class="kt-msg">오늘 지수님 덕에 살아난 사장님 세 분은 됨</div></div></div>
-      <div class="kt-row r kt-me"><div class="kt-wrap"><div class="kt-msg">근데 진짜 궁금한 건 따로 있어요</div></div></div>
-      <div class="kt-row kt-her"><div class="kt-av">🙂</div><div class="kt-wrap"><div class="kt-msg">뭔데요?</div></div></div>
-      <div class="kt-row r kt-me"><div class="kt-wrap"><div class="kt-msg">그 텀블러… 비싼 거예요? 갑자기 안쓰러워짐 ㅋㅋ</div></div></div>
-    </div></div>
-    <div class="ptpanel">
-      <p class="lead">줄마다 어느 원리</p>
-      <div class="ptlist">
-        <div class="it"><b>메타인지</b> — "매출 책임지러"</div>
-        <div class="it"><b>극단값</b> — "사장님 세 분"</div>
-        <div class="it"><b>완급조절</b> — "궁금한 건 따로"</div>
-        <div class="it"><b>역발상</b> — "텀블러 안쓰러워짐"</div>
-      </div>
-    </div>
-  </div>
 </section>
 
 <section class="slide">
@@ -1359,7 +1616,7 @@ ul{padding-left:24px}li{margin:6px 0}
   <h2 class="head" style="margin-top:20px">밋밋한 내 멘트 하나를 매력 버전으로 바꾸기</h2>
   <p class="big muted">최근에 보낸 "아 그렇구나" 같은 멘트 하나를 떠올려, 4원리 중 하나를 얹어 다시 써본다.</p>
   <div class="selfcheck">
-    <p class="sc-lbl">✅ 고쳐 쓴 뒤 셀프체크</p>
+    <p class="sc-lbl">✅ 고쳐 쓴 뒤 셀프체크 <span style="color:var(--muted);font-weight:600;font-size:14px">· 워크북 PART 2</span></p>
     <div class="sc-item">리액션·장난·드립 중 하나가 들어갔나?</div>
     <div class="sc-item">정보형 맞장구("아 그렇구나")에서 벗어났나?</div>
     <div class="sc-item">외모·과한 반말 등 선 넘는 장난은 아닌가?</div>
@@ -1400,9 +1657,9 @@ ul{padding-left:24px}li{margin:6px 0}
 </section>
 
 <section class="slide">
-  <p class="kicker">자가진단</p>
+  <p class="kicker" style="color:var(--purple)">✋ 실습 · 자가진단</p>
   <h2 class="head">호감 신호 <b>점수표</b></h2>
-  <p class="muted">최근 사나흘 대화를 떠올리며 <b>두세 번 이상 반복된 패턴만</b> 센다. 마음에 든다고 후하게 매기지 마라.</p>
+  <p class="muted"><b>지금 연락 중인 1명</b>을 정하고 60초 안에 채점 — <b>두세 번 이상 반복된 패턴만</b>. 마음에 든다고 후하게 매기지 마라.</p>
   <table style="margin-top:18px">
     <tr><th>신호</th><th>점수</th></tr>
     <tr><td>질문을 되묻는다 / 먼저 연락을 시작한다</td><td>+3</td></tr>
@@ -1417,7 +1674,7 @@ ul{padding-left:24px}li{margin:6px 0}
     <span class="arr">→</span>
     <span class="step">0~+5<br>떡밥 한 번 더</span>
     <span class="arr">→</span>
-    <span class="step">+6 이상<br>만남 제안</span>
+    <span class="step" style="background:#dcfce7;color:#15803d">+6 이상<br>✋ 손! 만남 제안</span>
   </div>
 </section>
 
@@ -1476,13 +1733,13 @@ ul{padding-left:24px}li{margin:6px 0}
 <section class="slide">
   <p class="kicker">말 놓기</p>
   <h2 class="head">존댓말 <b>벽</b> 허무는 타이밍</h2>
-  <p class="muted">너무 빠르면 무례, 너무 늦으면 정체. 상대가 "ㅋㅋ 뭐야~"처럼 <b>반말을 슬쩍 섞으면</b> 거의 확실한 신호다.</p>
+  <p class="muted">너무 빠르면 무례, 너무 늦으면 정체. 상대가 "ㅋㅋ 뭐야~"처럼 <b>반말을 슬쩍 섞으면</b> 가장 강한 신호 중 하나다.</p>
   <div class="kt2" style="margin-top:20px">
     <div class="col g">
       <p class="tit">✓ 자연스럽게 슬쩍</p>
       <div class="kt"><div class="kt-head">‹ 민지</div><div class="kt-body">
         <div class="kt-row kt-her"><div class="kt-av">🙂</div><div class="kt-wrap"><div class="kt-msg">저 오늘 회사에서 깨졌어요 ㅠㅠ</div></div></div>
-        <div class="kt-row r kt-me"><div class="kt-wrap"><div class="kt-msg">헐 누가 우리 민지 힘들게 했어 ㅠㅠ</div></div></div>
+        <div class="kt-row r kt-me"><div class="kt-wrap"><div class="kt-msg">헐 누가 힘들게 했어 ㅠㅠ</div></div></div>
       </div></div>
       <p class="cap">한두 마디만 슬쩍 반말로 흘린다. 어색하면 다시 돌아오면 그만이라 부담이 적다.</p>
     </div>
@@ -1499,21 +1756,16 @@ ul{padding-left:24px}li{margin:6px 0}
 </section>
 
 <section class="slide">
-  <p class="kicker">말 놓기 · 거절당해도</p>
-  <h2 class="head">"아직 좀…"에 <b>안 무너지는 법</b></h2>
-  <p class="muted">첫 거절에 1초 만에 물러나는 게 핵심. 매달리면 부담이 두 배가 된다. 며칠 뒤 반말 한 줄을 툭 흘린다.</p>
-  <div class="ktc" style="margin-top:8px">
-    <div class="kt"><div class="kt-head">‹ 그분</div><div class="kt-body">
-      <div class="kt-row r kt-me"><div class="kt-wrap"><div class="kt-msg">말 놓을까요 그냥 ㅋㅋ</div></div></div>
-      <div class="kt-row kt-her"><div class="kt-av">😅</div><div class="kt-wrap"><div class="kt-msg">음… 아직 좀 어색할 것 같아요 ㅠㅠ</div></div></div>
-      <div class="kt-row r kt-me"><div class="kt-wrap"><div class="kt-msg">ㅋㅋㅋ 그래요 천천히 가요 뭐</div></div></div>
-      <div class="kt-sep">4일 뒤</div>
-      <div class="kt-row kt-her"><div class="kt-av">🙂</div><div class="kt-wrap"><div class="kt-msg">저 오늘 앞머리 망함 진짜 ㅠㅠ</div></div></div>
-      <div class="kt-row r kt-me"><div class="kt-wrap"><div class="kt-msg">ㅋㅋㅋ 인증해봐</div></div></div>
-      <div class="kt-row kt-her"><div class="kt-av">😆</div><div class="kt-wrap"><div class="kt-msg">갑자기 반말 ㅋㅋ 웃기네 그럼 나도 놓는다</div></div></div>
-    </div></div>
-    <div class="box key"><span class="lbl">핵심</span>허락받는 자리가 아니라 흐르는 분위기로. 밀어붙이지 않으니 상대가 먼저 "나도 놓는다"며 따라온다.</div>
+  <p class="kicker">말 놓기 · 거절당하면</p>
+  <h2 class="head">존댓말이어도 <b>전혀 문제없다</b></h2>
+  <p class="muted">"아직 좀 어색해요"엔 쿨하게 물러나 존댓말을 유지하면 그만이다. 무턱대고 말 놓는 게 오히려 이후를 어색하게 만든다.</p>
+  <div class="grid2" style="margin-top:20px">
+    <div class="box good"><span class="lbl">① 프레임상 우위</span>상대가 나를 은근히 <b>위로</b> 본다. 존댓말 쓰는 사람은 함부로 대하기 어렵다.</div>
+    <div class="box good"><span class="lbl">② 여유로 읽힘</span>말 놓기에 목매지 않는 태도 자체가 <b>매력</b>이 된다. 급한 사람으로 안 보인다.</div>
+    <div class="box good"><span class="lbl">③ 설렘 유지</span>적당한 거리감이 <b>긴장과 설렘</b>을 남긴다. 너무 빨리 편해지면 설렘도 같이 식는다.</div>
+    <div class="box good"><span class="lbl">④ 되돌릴 필요 없음</span>무턱대고 놨다 어색해지면 되돌리기 힘들다. 존댓말은 <b>안전한 기본값</b>이다.</div>
   </div>
+  <div class="box key"><span class="lbl">핵심</span>말 놓기는 목표가 아니다. 거절당하면 존댓말로 — 그마저 쿨하게. 편해지는 건 시간이 알아서 한다.</div>
 </section>
 
 <section class="slide center">
@@ -1525,8 +1777,12 @@ ul{padding-left:24px}li{margin:6px 0}
 
 <section class="slide center">
   <p class="kicker">잠깐, 같이 생각해보기</p>
-  <h2 class="head" style="font-size:40px">상대가 갑자기 술자리 사진을 보냈습니다.<br>당신이라면 뭐라고 답할래요?</h2>
+  <h2 class="head" style="font-size:40px">상대가 이런 사진을 보냈습니다.<br>당신이라면 뭐라고 답할래요?</h2>
   <p class="big muted" style="margin-top:20px">🗣️ 답을 외쳐보세요</p>
+</section>
+
+<section class="slide center">
+  <img src="images/sent_photo.jpg" alt="상대가 보낸 사진" style="height:520px;width:auto;border-radius:14px;border:1px solid var(--line);box-shadow:0 8px 30px rgba(0,0,0,.18)">
 </section>
 
 <section class="slide center">
@@ -1573,7 +1829,7 @@ ul{padding-left:24px}li{margin:6px 0}
       <p class="sit">디저트·먹방 사진이 옴</p>
       <div class="kt"><div class="kt-head">‹ 민지</div><div class="kt-body">
         <div class="kt-row kt-her"><div class="kt-av">🍰</div><div class="kt-wrap"><div class="kt-msg">나 오늘 디저트 카페 왔어 (사진)</div></div></div>
-        <div class="kt-row r kt-me"><div class="kt-wrap"><div class="kt-msg">잠깐, 포크 두 개... 누구랑 온 거임 😏</div></div></div>
+        <div class="kt-row r kt-me"><div class="kt-wrap"><div class="kt-msg">잠깐, 포크 두 개... 누구랑 온 거야 😏</div></div></div>
         <div class="kt-row kt-her"><div class="kt-av">🍰</div><div class="kt-wrap"><div class="kt-msg">ㅋㅋㅋ아 친구랑 왔다고</div></div></div>
         <div class="kt-row r kt-me"><div class="kt-wrap"><div class="kt-msg">한 입은 내 몫이지? 영통으로 받아먹는 중 ㅋㅋ</div></div></div>
       </div></div>
@@ -1586,7 +1842,7 @@ ul{padding-left:24px}li{margin:6px 0}
         <div class="kt-row kt-her"><div class="kt-av">📸</div><div class="kt-wrap"><div class="kt-msg">나 어때? (셀카)</div></div></div>
         <div class="kt-row r kt-me"><div class="kt-wrap"><div class="kt-msg">어 표정이 좀 새침한데? 웃는 거 한 장 더</div></div></div>
         <div class="kt-row kt-her"><div class="kt-av">📸</div><div class="kt-wrap"><div class="kt-msg">ㅋㅋㅋ뭔 검증이야</div></div></div>
-        <div class="kt-row r kt-me"><div class="kt-wrap"><div class="kt-msg">한 장으론 점수 못 줘 ㅋㅋ 자료 더 필요함</div></div></div>
+        <div class="kt-row r kt-me"><div class="kt-wrap"><div class="kt-msg">한 장으론 점수 못 줘 ㅋㅋ 자료 더 필요해</div></div></div>
       </div></div>
       <p class="key"><b>'예쁘다' 아끼고 한 컷 더 끌어내라</b></p>
     </div>
@@ -1603,7 +1859,7 @@ ul{padding-left:24px}li{margin:6px 0}
       <div class="kt"><div class="kt-head">‹ 민지</div><div class="kt-body">
         <div class="kt-row kt-her"><div class="kt-av">🛍️</div><div class="kt-wrap"><div class="kt-msg">나 지금 엄마랑 백화점 왔어</div></div></div>
         <div class="kt-row r kt-me"><div class="kt-wrap"><div class="kt-msg">오 장모님이랑 데이트하시네 난 왜 안 불렀지 ㅋㅋ</div></div></div>
-        <div class="kt-row kt-her"><div class="kt-av">🛍️</div><div class="kt-wrap"><div class="kt-msg">ㅋㅋㅋㅋ장모님이 뭐야 미쳤나봐</div></div></div>
+        <div class="kt-row kt-her"><div class="kt-av">🛍️</div><div class="kt-wrap"><div class="kt-msg">ㅋㅋㅋ장모님이 뭐예요 ㅋㅋ 너무 앞서가시는데</div></div></div>
       </div></div>
       <p class="key"><b>호칭 드립으로 미래 한 번 그리고 빠져라</b></p>
     </div>
@@ -1623,7 +1879,7 @@ ul{padding-left:24px}li{margin:6px 0}
       <p class="sit">예쁜 카페·맛집 사진</p>
       <div class="kt"><div class="kt-head">‹ 민지</div><div class="kt-body">
         <div class="kt-row kt-her"><div class="kt-av">☕</div><div class="kt-wrap"><div class="kt-msg">여기 디저트 미쳤어요 [사진]</div></div></div>
-        <div class="kt-row r kt-me"><div class="kt-wrap"><div class="kt-msg">헐 비주얼 봐 ㅋㅋ 근데 이런 덴 혼자 가는 거 아님</div></div></div>
+        <div class="kt-row r kt-me"><div class="kt-wrap"><div class="kt-msg">헐 비주얼 봐 ㅋㅋ 근데 이런 덴 혼자 가는 거 아니죠</div></div></div>
         <div class="kt-row kt-her"><div class="kt-av">☕</div><div class="kt-wrap"><div class="kt-msg">ㅋㅋ 왜요</div></div></div>
         <div class="kt-row r kt-me"><div class="kt-wrap"><div class="kt-msg">나눠 먹을 사람 있어야지 ㅋㅋ 다음엔 같이 가요</div></div></div>
       </div></div>
@@ -1661,18 +1917,44 @@ ul{padding-left:24px}li{margin:6px 0}
       <p class="sit">흔한 안부 질문</p>
       <div class="kt"><div class="kt-head">‹ 민지</div><div class="kt-body">
         <div class="kt-row kt-her"><div class="kt-av">🙂</div><div class="kt-wrap"><div class="kt-msg">오늘 뭐 했어요?</div></div></div>
-        <div class="kt-row r kt-me"><div class="kt-wrap"><div class="kt-msg">동기가 내 마지막 두부 가져감 ㅋㅋ 회의 땐 졸았고요 풀버전 들으실?</div></div></div>
-        <div class="kt-row kt-her"><div class="kt-av">😆</div><div class="kt-wrap"><div class="kt-msg">ㅋㅋㅋ 두부 진짜 너무함</div></div></div>
+        <div class="kt-row r kt-me"><div class="kt-wrap"><div class="kt-msg">동기가 내 마지막 두부 가져갔어요 ㅋㅋ 회의 땐 졸았고요 풀버전 들으실?</div></div></div>
+        <div class="kt-row kt-her"><div class="kt-av">😆</div><div class="kt-wrap"><div class="kt-msg">ㅋㅋㅋ 두부 진짜 너무해요</div></div></div>
       </div></div>
       <p class="key"><b>과장 브리핑 — 디테일이 떡밥이 된다</b></p>
     </div>
   </div>
 </section>
 
+<section class="slide">
+  <p class="kicker">의심받을 때</p>
+  <h2 class="head">"너 좀 놀지?" — 발끈하면 <b>진짜가 된다</b></h2>
+  <p class="muted">클럽·밤 만남에선 "많이 놀아 보인다·양아치 아니냐"는 의심을 자주 받는다. 변명할수록 오히려 수상해진다.</p>
+  <div class="kt2" style="margin-top:16px">
+    <div class="col b">
+      <p class="tit">✕ 발끈·변명</p>
+      <div class="kt"><div class="kt-head">‹ 그 사람</div><div class="kt-body">
+        <div class="kt-row kt-her"><div class="kt-av">🤨</div><div class="kt-wrap"><div class="kt-msg">오빠 많이 놀지? 딱 봐도 선수 같은데</div></div></div>
+        <div class="kt-row r kt-me"><div class="kt-wrap"><div class="kt-msg">아니에요 진짜 저 안 놀아요 오해예요</div></div></div>
+      </div></div>
+      <p class="cap">정색·변명할수록 더 수상해 보인다</p>
+    </div>
+    <div class="col g">
+      <p class="tit">✓ 여유 + 인정하듯 비틀기</p>
+      <div class="kt"><div class="kt-head">‹ 그 사람</div><div class="kt-body">
+        <div class="kt-row kt-her"><div class="kt-av">🤨</div><div class="kt-wrap"><div class="kt-msg">오빠 많이 놀지? 딱 봐도 선수 같은데</div></div></div>
+        <div class="kt-row r kt-me"><div class="kt-wrap"><div class="kt-msg">ㅋㅋ 그렇게 보여요? 완전 집돌이인데 실망이네</div></div></div>
+        <div class="kt-row kt-her"><div class="kt-av">😆</div><div class="kt-wrap"><div class="kt-msg">ㅋㅋㅋ 뭐야</div></div></div>
+      </div></div>
+      <p class="cap">웃으며 받아넘기는 여유가 의심을 푼다</p>
+    </div>
+  </div>
+  <div class="box psych"><span class="lbl">💡 왜 통할까</span>떳떳한 사람은 발끈하지 않는다. 인정하듯 웃어넘기는 여유 자체가 "안전한 사람"이라는 신호다.</div>
+</section>
+
 <section class="slide center">
   <span class="tag" style="background:var(--purple)">실습</span>
   <h2 class="head" style="margin-top:20px">내가 자주 마주치는 상황 하나를 골라라</h2>
-  <p class="big muted">①~⑨ 중 하나를 고르고, 그 상황에 쓸 나만의 응용 멘트 한 줄을 직접 써본다</p>
+  <p class="big muted">①~⑨ 중 하나를 고르고, 그 상황에 쓸 나만의 응용 멘트 한 줄을 직접 써본다 <b style="color:var(--purple)">· ✍ 워크북 PART 2</b></p>
   <div class="box key" style="margin-top:24px;text-align:left"><span class="lbl">조건</span>'평범한 칭찬·정보형 답'은 금지. 한 번 비틀거나, 만남·장난으로 연결되는 한마디로 끝낼 것.</div>
 </section>
 
@@ -1711,7 +1993,7 @@ ul{padding-left:24px}li{margin:6px 0}
     <div class="col g">
       <p class="tit">✓ 교정</p>
       <div class="kt"><div class="kt-head">‹ 민지</div><div class="kt-body">
-        <div class="kt-row r kt-me"><div class="kt-wrap"><div class="kt-msg">아까 그 카페 이름 뭐였죠 ㅋㅋ 까먹음</div></div></div>
+        <div class="kt-row r kt-me"><div class="kt-wrap"><div class="kt-msg">아까 그 카페 이름 뭐였죠 ㅋㅋ 까먹었어요</div></div></div>
         <div class="kt-sep">다음 날</div>
         <div class="kt-row kt-her"><div class="kt-av">🙂</div><div class="kt-wrap"><div class="kt-msg">아 ㅇㅇ카페요 ㅋㅋ</div></div></div>
         <div class="kt-row r kt-me"><div class="kt-wrap"><div class="kt-msg">맞다 거기 ㅋㅋ 혼자 가긴 좀</div></div></div>
@@ -1768,7 +2050,7 @@ ul{padding-left:24px}li{margin:6px 0}
       <div class="kt"><div class="kt-head">‹ 지수</div><div class="kt-body">
         <div class="kt-sep">이틀 뒤</div>
         <div class="kt-row kt-her"><div class="kt-av">🙂</div><div class="kt-wrap"><div class="kt-msg">헐 미안 톡 이제 봤어요 ㅠㅠ</div></div></div>
-        <div class="kt-row r kt-me"><div class="kt-wrap"><div class="kt-msg">ㅋㅋㅋ 괜찮아요 나도 정신없었음 그래서 그 영화 봤어요?</div></div></div>
+        <div class="kt-row r kt-me"><div class="kt-wrap"><div class="kt-msg">ㅋㅋㅋ 괜찮아요 나도 정신없었어요 그래서 그 영화 봤어요?</div></div></div>
       </div></div>
       <p class="cap">늦은 답 안 따지고 다음 칸으로 바로</p>
     </div>
@@ -1778,24 +2060,18 @@ ul{padding-left:24px}li{margin:6px 0}
 
 <section class="slide">
   <p class="kicker">죽은 번호 살리기</p>
-  <h2 class="head">몇 달 멈춘 번호도<br>아직 <span class="muted">끝난 게 아니다</span></h2>
-  <div class="flow" style="margin:14px 0">
-    <span class="step">오래 멈춤</span>
-    <span class="arr">→</span>
-    <span class="step">우연한 명분</span>
-    <span class="arr">→</span>
-    <span class="step">가볍게 한 번</span>
-  </div>
-  <div class="ktc">
+  <h2 class="head">몇 달 멈춘 번호도 아직 <span class="muted">끝난 게 아니다</span></h2>
+  <div class="ktc" style="margin-top:8px">
     <div class="kt"><div class="kt-head">‹ 지수</div><div class="kt-body">
       <div class="kt-sep">넉 달 뒤</div>
-      <div class="kt-row r kt-me"><div class="kt-wrap"><div class="kt-msg">헐 책장 정리하다 그때 빌려준 펜 나옴 ㅋㅋ</div></div></div>
+      <div class="kt-row r kt-me"><div class="kt-wrap"><div class="kt-msg">헐 책장 정리하다 그때 빌려준 펜 나왔어요 ㅋㅋ</div></div></div>
       <div class="kt-row kt-her"><div class="kt-av">😮</div><div class="kt-wrap"><div class="kt-msg">헉 ㅋㅋ 그거 아직 갖고 계셨어요??</div></div></div>
       <div class="kt-row r kt-me"><div class="kt-wrap"><div class="kt-msg">펜 인질로 잡고 커피나 한잔? ㅋㅋ</div></div></div>
       <div class="kt-row kt-her"><div class="kt-av">😆</div><div class="kt-wrap"><div class="kt-msg">ㅋㅋㅋ 펜 인질극 뭔데</div></div></div>
     </div></div>
   </div>
-  <div class="box key"><span class="lbl">핵심</span>우연한 명분으로, 추궁 없이, 딱 한 번. "왜 답 안 했어요?"는 영영 묻는 말. 안 오면 미련 없이.</div>
+  <div class="box key"><span class="lbl">핵심</span>우연한 명분으로, 추궁 없이, 딱 한 번. 안 오면 미련 없이.</div>
+  <div class="box psych"><span class="lbl">💡 왜 통할까</span>다시 오면 '낯선 사람'이 아니라 <b>'한 번 스친 아는 사람'</b> — 끝난 번호는 없다, 식은 번호만 있다.</div>
 </section>
 
 <section class="slide">
@@ -1840,6 +2116,7 @@ ul{padding-left:24px}li{margin:6px 0}
     <div class="sc-item">약속 꺼낼 때 말투가 갑자기 무거워졌다</div>
   </div>
   <div class="box key"><span class="lbl">관통하는 실수</span>모든 단계를 망치는 단 하나는 <b>'애쓰는 게 티 나는 것'</b>. 기술로 못 가린다 — 마인드가 잡혀야 안 샌다.</div>
+  <p class="muted" style="margin-top:10px;font-size:16px">혼자 채점하면 늘 후하게 매긴다 — 정확한 진단은 <b>남이 내 카톡을 같이 봐줄 때</b> 나온다.</p>
 </section>
 
 <section class="slide center">
@@ -1880,8 +2157,8 @@ ul{padding-left:24px}li{margin:6px 0}
     <div class="kt">
       <div class="kt-head">‹ 지윤</div>
       <div class="kt-body">
-        <div class="kt-row kt-her"><div class="kt-av">🙂</div><div class="kt-wrap"><div class="kt-msg">헐 저 그거 저장만 해뒀는데 같이 갈 사람이 없어서 ㅋㅋ</div></div></div>
-        <div class="kt-row r kt-me"><div class="kt-wrap"><div class="kt-msg">ㅋㅋ 그럼 같이 가요 나도 궁금했음</div></div></div>
+        <div class="kt-row kt-her"><div class="kt-av">🙂</div><div class="kt-wrap"><div class="kt-msg">헐 저 그거 저장만 해뒀어요 ㅋㅋ 사진 잘 나온다길래</div></div></div>
+        <div class="kt-row r kt-me"><div class="kt-wrap"><div class="kt-msg">ㅋㅋ 그럼 같이 가요 나도 궁금했어요</div></div></div>
         <div class="kt-row kt-her"><div class="kt-av">🙂</div><div class="kt-wrap"><div class="kt-msg">ㅋㅋ 좋죠</div></div></div>
         <div class="kt-row r kt-me"><div class="kt-wrap"><div class="kt-msg">이번 달까지래요 금요일이랑 일요일 중 언제 편해요?</div></div></div>
         <div class="kt-row kt-her"><div class="kt-av">🙂</div><div class="kt-wrap"><div class="kt-msg">일요일이 나을 듯요 ㅎㅎ 기대된다</div></div></div>
@@ -1932,7 +2209,7 @@ ul{padding-left:24px}li{margin:6px 0}
 <section class="slide center">
   <span class="tag" style="background:var(--purple)">실습</span>
   <h2 class="head" style="margin-top:20px">지금 연락 중인 상대에게<br>보낼 <b>약속 멘트</b> 쓰기</h2>
-  <p class="big muted">① 최근 대화에서 떡밥 1개 → ② "같이 가요" → ③ 두 날짜 양자택일까지 한 흐름으로 적어보세요.</p>
+  <p class="big muted">① 최근 대화에서 떡밥 1개 → ② "같이 가요" → ③ 두 날짜 양자택일까지 한 흐름으로 적어보세요. <b style="color:var(--purple)">✍ 워크북 PART 2</b></p>
 </section>
 
 <section class="slide center">
@@ -1948,7 +2225,7 @@ ul{padding-left:24px}li{margin:6px 0}
     <div class="kt">
       <div class="kt-head">‹ 카페 그분</div>
       <div class="kt-body">
-        <div class="kt-row r kt-me"><div class="kt-wrap"><div class="kt-msg">어제 그 카페 디저트 안 시키고 나와서 아쉽 ㅋㅋ</div></div></div>
+        <div class="kt-row r kt-me"><div class="kt-wrap"><div class="kt-msg">어제 그 카페 디저트 안 시키고 나와서 아쉬워요 ㅋㅋ</div></div></div>
         <div class="kt-row kt-her"><div class="kt-av">🙂</div><div class="kt-wrap"><div class="kt-msg">헐 거기 티라미수 진짜 맛있는데!!</div></div></div>
         <div class="kt-row r kt-me"><div class="kt-wrap"><div class="kt-msg">그럼 거기 또 가야겠다 ㅋㅋ 담에 같이 가요</div></div></div>
         <div class="kt-row kt-her"><div class="kt-av">🙂</div><div class="kt-wrap"><div class="kt-msg">ㅋㅋ 좋죠</div></div></div>
@@ -1965,21 +2242,404 @@ ul{padding-left:24px}li{margin:6px 0}
   </div>
 </section>
 
+<section class="slide center">
+  <span class="tag" style="background:var(--purple)">실습 · 마무리</span>
+  <h2 class="head" style="margin-top:20px">가져온 <b>'막힌 카톡'</b>을 다시 설계한다</h2>
+  <p class="big muted">사전과제의 그 대화를 열고, 오늘 배운 걸로 처음부터 다시 짜보세요.</p>
+  <div class="selfcheck">
+    <p class="sc-lbl">✍ 워크북 실습란에 4칸으로</p>
+    <div class="sc-item">① 어디서 죽었나 — 몇 강의 실수였나</div>
+    <div class="sc-item">② 재시동 첫 줄 — 명분 5선 중 하나로</div>
+    <div class="sc-item">③ 이어질 3턴 — 캐치볼로 굴리기</div>
+    <div class="sc-item">④ 약속 멘트 — 날짜 좁혀 묻기</div>
+  </div>
+</section>
+
+<section class="slide center">
+  <p class="kicker" style="color:var(--purple)">잠깐, 같이 생각해보기</p>
+  <h2 class="head" style="font-size:40px">친해졌고, 잘 웃어줍니다.<br>근데 왜 <b>'좋은 오빠'</b>에서 멈출까요?</h2>
+  <p class="big muted" style="margin-top:20px">✋ 짚이는 사람 손 들어보세요</p>
+</section>
+
+<!-- ===================== 3부 · 섹슈얼 토크(심화편) ===================== -->
+
+<section class="slide center">
+  <span class="tag" style="background:var(--purple)">3부 · 심화</span>
+  <p class="serif divider-title" style="margin-top:24px">섹슈얼 토크</p>
+  <p class="big muted" style="margin-top:16px">긴장을 다루는 어른의 대화 — <b style="color:var(--purple)">동의 위에서만</b></p>
+</section>
+
+<section class="slide center">
+  <p class="kicker" style="color:var(--purple)">시작 전 안내</p>
+  <h2 class="head" style="font-size:38px">여기부터는 <b>성인 심화편</b>입니다</h2>
+  <div class="box key" style="max-width:760px;margin:14px auto 0;text-align:left;border-left-color:var(--purple)">
+    <span class="lbl" style="color:var(--purple)">편하게 선택하세요</span>
+    성적 긴장·수위를 다루는 파트입니다. 불편하면 <b>편히 쉬었다 다음 정리 파트부터 합류</b>해도 좋습니다. 기본편만으로도 충분합니다.
+  </div>
+</section>
+
+<section class="slide">
+  <p class="kicker" style="color:var(--purple)">섹슈얼 토크 · 오해부터</p>
+  <h2 class="head">섹톡은 <b>야한 말</b>이 아니다</h2>
+  <p class="muted">시작 전에, 흔한 오해 세 가지부터 깨고 간다.</p>
+  <div style="display:flex;flex-direction:column;gap:12px;margin-top:16px">
+    <div style="display:flex;gap:16px">
+      <div class="box bad" style="flex:0 0 330px;margin:0"><span class="lbl">✕ 야한 말을 하는 거다</span>19금 단어를 던지는 것</div>
+      <div class="box good" style="flex:1;margin:0"><span class="lbl">✓ 온도를 다루는 것</span>야한 단어 하나 없이, 스치는 한 줄이면 충분. <b>노골적일수록 싸해진다.</b></div>
+    </div>
+    <div style="display:flex;gap:16px">
+      <div class="box bad" style="flex:0 0 330px;margin:0"><span class="lbl">✕ 꼭 해야 하고, 잘해야 한다</span>안 하면 진도가 안 나간다</div>
+      <div class="box good" style="flex:1;margin:0"><span class="lbl">✓ 필수가 아니라 선택</span>흐름이 있을 때만. <b>집착하면 티가 나서 다 망친다.</b></div>
+    </div>
+    <div style="display:flex;gap:16px">
+      <div class="box bad" style="flex:0 0 330px;margin:0"><span class="lbl">✕ 배우면 바로 되겠지</span>오늘 당장 써먹는다</div>
+      <div class="box good" style="flex:1;margin:0"><span class="lbl">✓ 초보에겐 어렵다</span>타이밍·완급·신호가 다 맞물려야. <b>조급해 말고, 흐름이 왔을 때 안 무너지려고.</b></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide">
+  <p class="kicker" style="color:var(--purple)">섹슈얼 토크 · 왜</p>
+  <h2 class="head">섹톡보다 <b>만남</b>이 먼저다</h2>
+  <p class="muted">카톡으로 호감조차 못 끌어내면 섹톡은 독 — 불씨도 없는데 기름 붓는 격이다. 안 하는 게 낫다.</p>
+  <p class="kicker" style="color:var(--purple);margin-top:20px">그래도 하는 이유 3</p>
+  <div class="grid2" style="grid-template-columns:1fr 1fr 1fr;margin-top:6px">
+    <div class="box key"><span class="lbl">① 재미 (도파민)</span>아슬한 긴장이 대화 온도를 올린다</div>
+    <div class="box key"><span class="lbl">② 시간 절약</span>만나서 0부터 X. 미리 온도를 맞춰둔다</div>
+    <div class="box key"><span class="lbl">③ 상상</span>다 말 안 해도 상대가 스스로 그림을 그린다</div>
+  </div>
+  <div class="box bad" style="margin-top:18px"><span class="lbl">✕ 리스크 — 방어기제</span>준비 안 된 상대에게 훅 들어가면 "이 사람 뭐지?" 경계가 확 선다. 신호 보고 천천히, 한 칸씩.</div>
+</section>
+
+<section class="slide">
+  <p class="kicker" style="color:var(--purple)">섹슈얼 토크 · 핵심</p>
+  <h2 class="head">핵심은 <b>뉘앙스</b> + <b>자의식 해체</b></h2>
+  <p class="muted" style="margin-top:6px"><b>① 뉘앙스</b> — 야한 말 ✕, 암시 ✓ (단어 없이 온도만). &nbsp;&nbsp;<b>② 자의식 해체</b> — 능글맞은 페르소나를 입고 던진다.</p>
+  <div class="kt2" style="margin-top:16px">
+    <div class="col g">
+      <p class="tit">능글맞은 페르소나 — 이렇게</p>
+      <div class="kt"><div class="kt-head">‹ 상대</div><div class="kt-body">
+        <div class="kt-row r kt-me"><div class="kt-wrap"><div class="kt-msg">너 자꾸 이러면 나 큰일 나 ㅋㅋ 책임질 거야?</div></div></div>
+        <div class="kt-row kt-her"><div class="kt-av">😆</div><div class="kt-wrap"><div class="kt-msg">ㅋㅋㅋ 뭐래 진짜 느끼해</div></div></div>
+      </div></div>
+    </div>
+  </div>
+  <div class="box psych" style="margin-top:12px"><span class="lbl">💡 왜 통할까</span>사람은 내가 어떻게 하느냐에 따라 달라진다. 판의 온도를 정하는 건 언제나 <b>리드하는 쪽</b>이다.</div>
+</section>
+
+<section class="slide">
+  <p class="kicker" style="color:var(--purple)">섹슈얼 토크 · 안전하게</p>
+  <h2 class="head">던지고, <b>빠질 길</b>을 남긴다</h2>
+  <p class="muted">은근하게 던지되, 언제든 무해하게 빠져나갈 길을 함께. 통하면 좋고, 안 통해도 아무 일 없다.</p>
+  <div style="display:flex;gap:30px;align-items:flex-start;margin-top:16px">
+    <div style="flex:0 0 540px">
+      <div class="ktc">
+        <div class="kt"><div class="kt-head">‹ 지연</div><div class="kt-body">
+          <div class="kt-row kt-her"><div class="kt-av">😌</div><div class="kt-wrap"><div class="kt-msg">아 몸이 찌뿌둥해</div></div></div>
+          <div class="kt-row r kt-me"><div class="kt-wrap"><div class="kt-msg">그럴 땐 마사지가 최곤데</div></div></div>
+          <div class="kt-row kt-her"><div class="kt-av">🙂</div><div class="kt-wrap"><div class="kt-msg">마사지 좋아</div></div></div>
+          <div class="kt-row r kt-me"><div class="kt-wrap"><div class="kt-msg">오빠 손이 약손이야</div></div></div>
+        </div></div>
+      </div>
+      <p class="cap">야한 단어 0개 — 은근한 뉘앙스만 얹었다</p>
+    </div>
+    <div style="flex:1">
+      <p class="kicker" style="color:var(--purple)">안전장치 — 긴장은 남기고 부담은 던다</p>
+      <div class="box good" style="margin-top:6px"><span class="lbl">"아 나 민망하게 왜 이래~"</span>내가 먼저 민망해하면 상대 부담이 준다</div>
+      <div class="box good"><span class="lbl">"너 이거 감당돼?"</span>던져놓고 공을 상대에게 넘긴다</div>
+      <div class="box good"><span class="lbl">"무슨 생각 하는 거야 ㅋㅋ"</span>야하게 받으면 오히려 상대를 몰아 웃음으로</div>
+    </div>
+  </div>
+  <div class="box psych" style="margin-top:14px"><span class="lbl">💡 왜 안전한가</span>모든 문장이 '해석의 여지'를 남긴다 — 야한 뜻으로도, 농담으로도 읽힌다. 빠질 길이 있어서 편하게 던져진다.</div>
+</section>
+
+<section class="slide">
+  <p class="kicker" style="color:var(--purple)">섹슈얼 토크 · 안전하게</p>
+  <h2 class="head">말보다 <b>이모티콘</b></h2>
+  <p class="muted">텍스트는 무해한데, 슬쩍 얹은 이모티콘 하나가 상상을 대신 그린다. 야한 말 0개, 온도만 +1.</p>
+  <div style="display:flex;justify-content:center;gap:20px;align-items:flex-end;margin-top:24px;flex-wrap:wrap">
+    <img src="images/sextalk/emo1.png" alt="부끄한 척 이모티콘" style="height:152px;width:auto;border-radius:12px;display:block">
+    <img src="images/sextalk/emo2.png" alt="쪼물쪼물 이모티콘" style="height:152px;width:auto;border-radius:12px;display:block">
+    <img src="images/sextalk/emo3.png" alt="어어 이모티콘" style="height:152px;width:auto;border-radius:12px;display:block">
+    <img src="images/sextalk/emo4.png" alt="잘해써요 이모티콘" style="height:152px;width:auto;border-radius:12px;display:block">
+    <img src="images/sextalk/emo5.png" alt="껴안기 이모티콘" style="height:152px;width:auto;border-radius:12px;display:block">
+  </div>
+  <div class="box key" style="margin-top:22px"><span class="lbl">부담 0 — 빠질 길 확보</span>능청·부끄한 척·스킨십 암시를 말로 하면 촌스럽다. 이모티콘이 대신 그려주고, 상대가 "ㅋㅋ 뭐야"로 받으면 그냥 귀여운 짤이 된다.</div>
+</section>
+
+<section class="slide">
+  <p class="kicker" style="color:var(--purple)">섹슈얼 토크 · 빌드업</p>
+  <h2 class="head">빌드업 = <b>의미부여</b></h2>
+  <p class="muted">평범한 말에 의미 한 방울. 받으면 빌드업 시작, 안 받으면 그냥 농담. 많은 여자가 이 장난을 은근히 즐긴다.</p>
+  <div class="kt2" style="margin-top:16px">
+    <div class="col b">
+      <p class="tit">✕ 그냥 정보 확인</p>
+      <div class="kt"><div class="kt-head">‹ 상대</div><div class="kt-body">
+        <div class="kt-row kt-her"><div class="kt-av">🌶️</div><div class="kt-wrap"><div class="kt-msg">나 매운 거 좀 좋아해</div></div></div>
+        <div class="kt-row r kt-me"><div class="kt-wrap"><div class="kt-msg">오 매운 거 좋아해요?</div></div></div>
+      </div></div>
+      <p class="cap">아무 일도 안 일어난다 — 사실 확인</p>
+    </div>
+    <div class="col g">
+      <p class="tit">✓ 의미부여 · 떡볶이 루틴</p>
+      <div class="kt"><div class="kt-head">‹ 상대</div><div class="kt-body">
+        <div class="kt-row kt-her"><div class="kt-av">🌶️</div><div class="kt-wrap"><div class="kt-msg">나 매운 거 좀 좋아해</div></div></div>
+        <div class="kt-row r kt-me"><div class="kt-wrap"><div class="kt-msg">오… 자극적인 거 좋아하는 스타일이구나</div></div></div>
+        <div class="kt-row r kt-me"><div class="kt-wrap" style="align-items:flex-end"><img src="images/blush.png" alt="수줍 이모티콘" style="width:104px;height:auto;border-radius:10px;display:block"></div></div>
+        <div class="kt-row kt-her"><div class="kt-av">😆</div><div class="kt-wrap"><div class="kt-msg">ㅋㅋㅋ뭐래</div></div></div>
+      </div></div>
+      <p class="cap">"자극적인" 한 겹에 공기가 달라진다</p>
+    </div>
+  </div>
+  <div class="box key" style="margin-top:14px"><span class="lbl">소재는 뭐든 — 음식·술·이지선다</span>평범한 소재에 의미 한 겹만 얹으면 온도가 오른다. 다음 장에서 술·이지선다 루틴을 실제 카톡으로 본다. 야한 말 0개.</div>
+</section>
+
+<section class="slide">
+  <p class="kicker" style="color:var(--purple)">섹슈얼 토크 · 빌드업 실전</p>
+  <h2 class="head">소재는 <b>뭐든</b> 된다</h2>
+  <p class="muted">술도, 이지선다도 빌드업이 된다. 받으면 온도가 오르고, 안 받으면 그냥 농담 — 빠질 길은 늘 남는다.</p>
+  <div class="kt2" style="margin-top:14px">
+    <div class="col g">
+      <p class="tit">🍶 복분자 술 루틴</p>
+      <div class="kt"><div class="kt-head">‹ 상대</div><div class="kt-body">
+        <div class="kt-row kt-her"><div class="kt-av">🍶</div><div class="kt-wrap"><div class="kt-msg">오빠는 술 잘 마셔?</div></div></div>
+        <div class="kt-row r kt-me"><div class="kt-wrap"><div class="kt-msg">나는 마시는 것만 마셔 ㅎㅎ</div></div></div>
+        <div class="kt-row r kt-me"><div class="kt-wrap"><div class="kt-msg">맛있는 술만 ㅋㅋ 복분자 같은 거</div></div></div>
+        <div class="kt-row kt-her"><div class="kt-av">🍶</div><div class="kt-wrap"><div class="kt-msg">복분자 시러 너무 쎄</div></div></div>
+        <div class="kt-row r kt-me"><div class="kt-wrap"><div class="kt-msg">왜 시러 ㅋㅋ 나만 먹어도 돼</div></div></div>
+        <div class="kt-row r kt-me"><div class="kt-wrap"><div class="kt-msg">네 몫까지 내가 힘쓸게 💪</div></div></div>
+        <div class="kt-row kt-her"><div class="kt-av">😆</div><div class="kt-wrap"><div class="kt-msg">ㅋㅋㅋㅋ 뭐래 헤헤</div></div></div>
+      </div></div>
+      <p class="cap">'복분자'에 <b>"네 몫까지 힘쓸게"</b> 한 겹 — 은근한 뜻만 실린다.</p>
+    </div>
+    <div class="col g">
+      <p class="tit">🍜 닭백숙 이지선다</p>
+      <div class="kt"><div class="kt-head">‹ 상대</div><div class="kt-body">
+        <div class="kt-row r kt-me"><div class="kt-wrap"><div class="kt-msg">너는 닭백숙 같은 남자가 좋아, 불닭볶음면 같은 남자가 좋아?</div></div></div>
+        <div class="kt-row kt-her"><div class="kt-av">🍜</div><div class="kt-wrap"><div class="kt-msg">ㅋㅋㅋ 그게 뭔데</div></div></div>
+        <div class="kt-row r kt-me"><div class="kt-wrap"><div class="kt-msg">순하고 편한 사람 vs 자극적이고 위험한 사람 그거지</div></div></div>
+        <div class="kt-row kt-her"><div class="kt-av">😏</div><div class="kt-wrap"><div class="kt-msg">ㅋㅋㅋㅋ 뭐래</div></div></div>
+      </div></div>
+      <p class="cap">웃으며 답하는 사이 <b>'자극·위험'</b>이 자연스럽게 오간다.</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide">
+  <p class="kicker" style="color:var(--purple)">섹슈얼 토크 · 빌드업</p>
+  <h2 class="head">평범한 답도 <b>이중의미</b>로</h2>
+  <p class="muted">"대화 잘 통해"·"듬직한 거" 같은 평범한 답에 한 겹만 얹는다. 답을 부정하지 않고 되받는 게 포인트.</p>
+  <div style="display:flex;justify-content:center;gap:32px;align-items:flex-start;margin-top:16px">
+    <div class="kt">
+      <div class="kt-head">‹ 상대</div>
+      <div class="kt-body">
+        <div class="kt-row r kt-me"><div class="kt-wrap"><div class="kt-msg">넌 남자 볼 때 뭐가 제일 중요해?</div></div></div>
+        <div class="kt-row kt-her"><div class="kt-av">🙂</div><div class="kt-wrap"><div class="kt-msg">대화 잘 통하고 듬직한 거 ㅎㅎ 너는?</div></div></div>
+        <div class="kt-row r kt-me"><div class="kt-wrap"><div class="kt-msg">내가 구멍에 잘 끼워맞출게 ㅋㅋ</div></div></div>
+        <div class="kt-row kt-her"><div class="kt-av">😆</div><div class="kt-wrap"><img src="images/niang.png" alt="니앙=내앙 스티커" style="width:176px;height:auto;border-radius:10px;display:block"></div></div>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:14px;max-width:380px">
+      <div class="box good"><span class="lbl">✓ 원리 — 의미부여</span>'듬직한 거'를 물리적 뉘앙스로 되받는다. 상대 답을 부정하지 않고 <b>한 겹만 얹는 것</b>이 핵심.</div>
+      <div class="box key"><span class="lbl">은근하게 가려면</span>수위가 부담되면 <b>"우리 은근 잘 통하지 않냐"</b> — 같은 원리, 낮은 수위. 받으면 빌드업, 안 받으면 그냥 농담.</div>
+    </div>
+  </div>
+</section>
+
+<section class="slide">
+  <p class="kicker" style="color:var(--purple)">섹슈얼 토크 · 실전 (진짜 대화)</p>
+  <h2 class="head">되치면, 상대가 <b>스스로 올라온다</b></h2>
+  <div style="display:flex;justify-content:center;gap:12px;margin-top:14px">
+    <img src="images/sextalk/jiyeon1.png" alt="지연 대화 1" style="height:456px;width:auto;border-radius:8px;border:1px solid var(--line)">
+    <img src="images/sextalk/jiyeon2.png" alt="지연 대화 2" style="height:456px;width:auto;border-radius:8px;border:1px solid var(--line)">
+    <img src="images/sextalk/jiyeon3.png" alt="지연 대화 3" style="height:456px;width:auto;border-radius:8px;border:1px solid var(--line)">
+    <img src="images/sextalk/jiyeon4.png" alt="지연 대화 4" style="height:456px;width:auto;border-radius:8px;border:1px solid var(--line)">
+  </div>
+</section>
+
+<section class="slide">
+  <p class="kicker" style="color:var(--purple)">플러팅 · 텐션 빌드업</p>
+  <h2 class="head">긴장은 <b>신뢰 위에서만</b> 매력이 된다</h2>
+  <p class="muted">같은 말도 서먹한 사이에선 불쾌함, 편한 사이에선 설렘이다. 순서를 헷갈리지 마라.</p>
+  <div class="kt2">
+    <div class="col b">
+      <p class="tit">✕ 친해지기 전에 수위부터</p>
+      <div class="kt"><div class="kt-head">‹ 그분</div><div class="kt-body">
+        <div class="kt-row r kt-me"><div class="kt-wrap"><div class="kt-msg">누나 몸매 진짜 좋을 것 같은데</div></div></div>
+        <div class="kt-row kt-her"><div class="kt-av">😶</div><div class="kt-wrap"><div class="kt-msg">...네?</div></div></div>
+      </div></div>
+      <p class="cap">신뢰 없이 던지면 그냥 불쾌함</p>
+    </div>
+    <div class="col g">
+      <p class="tit">✓ 충분히 편해진 뒤 가볍게</p>
+      <div class="kt"><div class="kt-head">‹ 그분</div><div class="kt-body">
+        <div class="kt-row kt-her"><div class="kt-av">🙂</div><div class="kt-wrap"><div class="kt-msg">나 오늘 필라테스 등록했어 ㅋㅋ</div></div></div>
+        <div class="kt-row r kt-me"><div class="kt-wrap"><div class="kt-msg">이미 충분한 것 같은데 굳이..? ㅋㅋ</div></div></div>
+        <div class="kt-row kt-her"><div class="kt-av">😄</div><div class="kt-wrap"><div class="kt-msg">ㅋㅋㅋ뭐야</div></div></div>
+      </div></div>
+      <p class="cap">바닥에 신뢰가 깔리면 같은 말도 설렘</p>
+    </div>
+  </div>
+  <div class="box key" style="margin-top:6px"><span class="lbl">타이밍 신호등</span>🟢 대화 무르익음 · 장난 오감 · 약속 잡힘 &nbsp;|&nbsp; 🔴 단답 · 기분 다운 · 진지한 주제</div>
+</section>
+
+<section class="slide">
+  <p class="kicker" style="color:var(--purple)">수위는 사다리처럼</p>
+  <h2 class="head">점프하지 말고 <b>한 칸씩</b> 밟아라</h2>
+  <p class="muted">사람은 큰 부탁엔 방어하고, 작은 동의 뒤엔 다음 동의가 쉬워진다. 수위도 똑같다.</p>
+  <div class="kt2">
+    <div class="col b">
+      <p class="tit">✕ 두세 칸 점프</p>
+      <div class="kt"><div class="kt-head">‹ 그분</div><div class="kt-body">
+        <div class="kt-row r kt-me"><div class="kt-wrap"><div class="kt-msg">솔직히 너 보면 자꾸 딴생각 들어 오늘 밤 시간 돼?</div></div></div>
+        <div class="kt-row kt-her"><div class="kt-av">😐</div><div class="kt-wrap"><div class="kt-msg">ㅋㅋ갑자기 왜 그래</div></div></div>
+      </div></div>
+      <p class="cap">상대를 멈춰 세운다</p>
+    </div>
+    <div class="col g">
+      <p class="tit">✓ 한 칸씩 밟기</p>
+      <div class="kt"><div class="kt-head">‹ 그분</div><div class="kt-body">
+        <div class="kt-row r kt-me"><div class="kt-wrap"><div class="kt-msg">넌 사람 볼 때 뭐가 제일 중요해?</div></div></div>
+        <div class="kt-row kt-her"><div class="kt-av">🙂</div><div class="kt-wrap"><div class="kt-msg">대화 잘 통하는 거? 너는?</div></div></div>
+        <div class="kt-row r kt-me"><div class="kt-wrap"><div class="kt-msg">나도 ㅋㅋ 근데 우리 은근 잘 통하지 않냐</div></div></div>
+      </div></div>
+      <p class="cap">상대를 끌어들인다</p>
+    </div>
+  </div>
+  <div class="box psych" style="margin-top:6px"><span class="lbl">💡 왜 통할까</span>한 칸씩 오르면 "끌려왔다"가 아니라 "함께 왔다"가 된다. 사다리는 압박이 아니라 동행이다.</div>
+</section>
+
+<section class="slide">
+  <p class="kicker" style="color:var(--purple)">수위는 사다리처럼</p>
+  <h2 class="head">한 칸의 크기 — <b>5단계</b></h2>
+  <table style="margin-top:10px">
+    <tr><th>칸</th><th>단계</th><th>성격</th><th>빠져나갈 출구</th></tr>
+    <tr><td>1칸</td><td>가벼운 칭찬</td><td>분위기 일반론</td><td>누구한테나 할 수 있는 말</td></tr>
+    <tr><td>2칸</td><td>사적인 관심</td><td>'너'에 대한 호기심</td><td>농담의 외피</td></tr>
+    <tr><td>3칸</td><td>우리 사이 암시</td><td>'우리'를 슬쩍</td><td>두 갈래 뜻</td></tr>
+    <tr><td>4칸</td><td>온도 있는 고백성</td><td>감정을 비침</td><td>명분(밤·콘텐츠)</td></tr>
+    <tr><td>5칸</td><td>만남으로 넘기기</td><td>다음을 약속</td><td>"글보다 직접"</td></tr>
+  </table>
+  <div class="grid2" style="margin-top:12px">
+    <div class="box key"><span class="lbl">출구를 남겨라</span>진한 해석·순한 해석을 둘 다 살린다. "자꾸 보게 되잖아"는 받으면 호감, 흘리면 농담이다.</div>
+    <div class="box psych"><span class="lbl">💡 미지근하면 내려온다</span>"갑자기?" "진지하네"는 그만 올리라는 신호. 변명 없이 농담으로 덮고 화제를 돌린다.</div>
+  </div>
+</section>
+
+<section class="slide">
+  <p class="kicker" style="color:var(--purple)">수위는 사다리처럼 · 퀴즈</p>
+  <h2 class="head">이 멘트는 <b>몇 칸</b>일까?</h2>
+  <p class="muted">사고는 대개 '칸 점프'에서 난다. 각 멘트가 몇 칸인지, 지금 온도에서 던져도 되는지 판정해보세요.</p>
+  <div class="grid2" style="margin-top:8px">
+    <div class="box key"><span class="lbl">A</span>"오늘 프사 분위기 좋다 ㅋㅋ"</div>
+    <div class="box key"><span class="lbl">B</span>"우리 은근 코드 잘 맞지 않냐"</div>
+    <div class="box key"><span class="lbl">C</span>"밤이라 그런가 너랑 떠드는 거 좋다"</div>
+    <div class="box bad"><span class="lbl">함정</span>상대가 방금 단답이었다면? <b>몇 칸이든 지금은 멈춤</b></div>
+  </div>
+  <div class="box psych" style="margin-top:10px"><span class="lbl">💡 판정 순서</span>먼저 신호등(초록·빨강)으로 <b>던질 때인지</b>부터 본다. 초록일 때만 칸을 센다. <b>A=1칸 · B=3칸 · C=4칸.</b></div>
+</section>
+
+<section class="slide">
+  <p class="kicker" style="color:var(--purple)">만나기 전, 기대치 관리</p>
+  <h2 class="head">사람마다, <b>만난 경로마다</b> 속도가 다르다</h2>
+  <p class="muted">한 번 통한 방식을 모두에게 똑같이 쓰지 마라. 상대를 읽고 속도를 맞춘다.</p>
+  <table style="margin-top:10px">
+    <tr><th>만난 경로</th><th>초기 개방도</th><th>접근 속도</th></tr>
+    <tr><td>가벼운 만남 목적의 앱</td><td>비교적 높음</td><td>빠르게 가도 무방</td></tr>
+    <tr><td>소개팅 · 지인 소개</td><td>중간</td><td>천천히, 신뢰 위주</td></tr>
+    <tr><td>취미 · 모임에서 알게 됨</td><td>낮음</td><td>아주 천천히</td></tr>
+  </table>
+  <div class="box psych" style="margin-top:12px"><span class="lbl">💡 잠수는 당신 잘못이 아닐 때가 많다</span>원래 여러 명과 톡하던 사람, 다른 사람이 생김, 그날 기분 — 내가 뭘 보냈든 똑같이 일어났을 일이다. 회복 속도가 곧 실력이다.</div>
+</section>
+
+<section class="slide">
+  <p class="kicker" style="color:var(--purple)">차단 · 잠수 대처</p>
+  <h2 class="head">마지막 한 통은 <b>답을 받으려는 게 아니다</b></h2>
+  <p class="muted">채널이 열려 있다면 딱 한 통. 추궁도 매달림도 없는, 나를 정리하는 인사다.</p>
+  <div class="kt2">
+    <div class="col b">
+      <p class="tit">✕ 추궁하고 매달리는 톡</p>
+      <div class="kt"><div class="kt-head">‹ 그분</div><div class="kt-body">
+        <div class="kt-row r kt-me"><div class="kt-wrap"><div class="kt-msg">왜 답이 없어? 내가 뭐 잘못했어?</div></div></div>
+        <div class="kt-row r kt-me"><div class="kt-wrap"><div class="kt-msg">최소한 이유는 말해줘야지</div></div></div>
+        <div class="kt-row r kt-me"><div class="kt-wrap"><div class="kt-msg">답 좀 해줘 제발</div></div></div>
+      </div></div>
+      <p class="cap">마무리가 아니라 상대의 부담을 키운다</p>
+    </div>
+    <div class="col g">
+      <p class="tit">✓ 추궁 없는 진정성 한 통</p>
+      <div class="kt"><div class="kt-head">‹ 그분</div><div class="kt-body">
+        <div class="kt-row r kt-me"><div class="kt-wrap"><div class="kt-msg">연락 뜸한 거 보면 마음이 좀 멀어진 것 같더라</div></div></div>
+        <div class="kt-row r kt-me"><div class="kt-wrap"><div class="kt-msg">캐묻고 싶진 않아 그건 네 마음이니까</div></div></div>
+        <div class="kt-row r kt-me"><div class="kt-wrap"><div class="kt-msg">짧았지만 좋았어 잘 지내</div></div></div>
+      </div></div>
+      <p class="cap">아무것도 요구하지 않고 담백하게 둔다</p>
+    </div>
+  </div>
+  <div class="box bad" style="margin-top:6px"><span class="lbl">단, 차단이면 이 한 통조차 없다</span>차단은 그 자체로 가장 분명한 답. 새 번호·다른 계정으로 우회하는 건 기술이 아니라 침범이다.</div>
+</section>
+
+<section class="slide">
+  <p class="kicker" style="color:var(--purple)">차단 · 잠수 대처</p>
+  <h2 class="head"><b>식은 번호</b>와 <b>닫힌 문</b>은 다르다</h2>
+  <p class="muted">다시 데워볼 여지가 있는 관계와, 떠나는 게 유일한 답인 관계를 구분하라.</p>
+  <table style="margin-top:10px">
+    <tr><th>구분</th><th>식은 번호 (다시 시도 가능)</th><th>닫힌 문 (절대 금지)</th></tr>
+    <tr><td>마지막 대화</td><td>나쁘지 않게, 흐지부지</td><td>거절 · 다툼 · 잠수로 끝남</td></tr>
+    <tr><td>차단 여부</td><td>채널 열림</td><td>차단됨</td></tr>
+    <tr><td>상대 의사</td><td>거부 표현 없었음</td><td>명확히 거부함</td></tr>
+    <tr><td>대응</td><td>가벼운 안부로 시도</td><td>떠나는 것이 답</td></tr>
+  </table>
+  <div class="box psych" style="margin-top:12px"><span class="lbl">💡 손절은 패배가 아니라 자기 보호</span>거절을 존중하고 물러서는 사람이 "나는 내 가치를 안다"고 말하는 것이다. 매달릴수록 매력은 사라진다.</div>
+</section>
+
+<section class="slide center">
+  <p class="kicker" style="color:var(--purple)">심화편을 닫으며</p>
+  <h2 class="head">모든 기술의 바닥엔 <b>단 하나</b>가 있다</h2>
+  <div class="box psych" style="max-width:820px;margin:6px auto 0;text-align:left">
+    <span class="lbl">💡 이게 빠지면 어떤 기술도 무너진다</span>
+    긴장을 만들고, 수위를 조절하고, 끝을 받아들이고, 멘탈을 지키는 법 — 그 바닥엔 <b>상대를 사람으로 존중하는 것</b>이 있다. "이 한 명이 내 전부가 아니다"가 깔리면 톡 전체의 온도가 바뀐다.
+  </div>
+  <p class="big muted" style="margin-top:20px">급할수록 천천히. 그게 어른의 속도다.</p>
+</section>
+
+<!-- ===================== 전체 정리 ===================== -->
+
 <section class="slide">
   <p class="kicker">오늘 배운 것</p>
-  <h2 class="head">이 10가지면 흐름이 끊기지 않는다</h2>
+  <h2 class="head">첫 톡부터 심화까지, <b>이걸 가져갑니다</b></h2>
   <div class="chk">
-    <div>그날 상황을 소환해 첫 톡을 연다</div>
-    <div>상대 말의 키워드를 잡아 확장한다</div>
-    <div>질문 대신 내 얘기로 분위기를 살린다</div>
-    <div>늦은 답장은 짚지 않고 그냥 이어간다</div>
-    <div>작은 "응"을 쌓아 마지막 동의를 받는다</div>
-    <div>감정형으로 데우고 정보형으로 매듭짓는다</div>
-    <div>읽씹엔 추궁 없이 가벼운 명분으로 한 번만</div>
-    <div>매달리는 대신 한 발 물러서 값을 지킨다</div>
-    <div>막연한 "언제"가 아니라 요일로 좁혀 묻는다</div>
-    <div>거절은 끝이 아니라 다음 제안의 출발점</div>
+    <div>1강 마인드 3원칙 — 조급함·받는 사람·힘 빼기</div>
+    <div>2강 프사는 첫 톡보다 먼저 말한다</div>
+    <div>3강 첫 톡 = 관찰 → 단서 → 가볍게</div>
+    <div>4강 재촉은 자폭 · 읽씹엔 명분 5선</div>
+    <div>5강 감정형으로 데우고 미러링·캐치볼로 굴린다</div>
+    <div>6강 화술 4원리 — 극단·역발상·메타·완급</div>
+    <div>7강 호감은 점수로 읽고, 말은 신호 올 때 놓는다</div>
+    <div>8강 상황마다 정해진 한 수가 있다</div>
+    <div>9강 위기는 추궁 대신 명분으로 되살린다</div>
+    <div>10강 만남은 명분 깔고 날짜 좁혀 못 박는다</div>
   </div>
+  <div class="box psych" style="margin-top:12px"><span class="lbl" style="color:var(--purple)">3부 심화 · 한 줄 리캡</span>수위는 <b>사다리처럼 한 칸씩</b> · 던질 땐 <b>출구</b>를 남기고 · <b>미지근하면 내려온다</b></div>
+  <div class="box key" style="margin-top:10px"><span class="lbl">결국 오늘의 전부</span>① 여유로 <b>값</b>을 지키고 · ② <b>받는 사람</b>이 되어보고 · ③ 대화를 <b>잇는다</b></div>
+</section>
+
+<section class="slide center">
+  <p class="kicker" style="color:var(--purple)">솔직히 말하면</p>
+  <h2 class="head">원리는 다 드렸습니다. 근데 <b>하나</b>가 남아요</h2>
+  <div class="box psych" style="max-width:820px;margin:6px auto 0;text-align:left">
+    <span class="lbl">💡 오늘 강의가 못 해주는 것</span>
+    원리는 누구에게나 같지만, <b>무너지는 지점은 사람마다 다릅니다.</b> 그건 당신의 실제 카톡 화면을 같이 봐야 잡힙니다. 그래서 강의 후 <b>소수만 따로</b> 1:3으로 봅니다.
+  </div>
+  <p class="big muted" style="margin-top:18px">궁금하면 나갈 때 안내받아 가세요. 강요는 없습니다.</p>
+</section>
+
+<!-- ===================== 4부 · 부록 ===================== -->
+
+<section class="slide center">
+  <p class="kicker">4부 · 부록 안내</p>
+  <h2 class="head">이 뒤는 <b>외우는 게 아니라 찾아 쓰는 것</b></h2>
+  <p class="big muted">한마디 사전 · NG 리스트 · 신호 색인 · 체크리스트. 오늘은 목차만 훑고, <b>전체 버전은 PDF 책</b>에 담겨 있습니다.</p>
 </section>
 
 <section class="slide">
@@ -1989,12 +2649,12 @@ ul{padding-left:24px}li{margin:6px 0}
     <tr><th>상황</th><th>한마디</th></tr>
     <tr><td>첫 톡 말문 열기</td><td>프사 그거 어디예요? 분위기 좋아서 저장해둠ㅋㅋ</td></tr>
     <tr><td>대화가 끊겼을 때</td><td>아 맞다 이거 물어본다는 걸 깜빡함</td></tr>
-    <tr><td>읽씹 후 다시</td><td>바쁜가보다 했음ㅋㅋ 이거 보면 답 줘요</td></tr>
+    <tr><td>읽씹 후 다시</td><td>방금 이거 보다가 생각나서 ㅋㅋ</td></tr>
     <tr><td>약속 꺼내기</td><td>이번 주말이랑 다음 주 중에 언제가 편해요?</td></tr>
     <tr><td>확답 받을 때</td><td>그럼 토요일 2시로 박아둘게요. 바뀌면 말해주고</td></tr>
     <tr><td>밤 인사</td><td>내일 또 할 얘기 남겨둠ㅋㅋ 잘 자요</td></tr>
   </table>
-  <div class="box key" style="margin-top:18px"><span class="lbl">핵심</span>다섯 개 중 하나만 골라 보낸다. 다 보내는 게 아니다.</div>
+  <div class="box key" style="margin-top:18px"><span class="lbl">핵심</span>여섯 개 중 하나만 골라 보낸다. 다 보내는 게 아니다.</div>
 </section>
 
 <section class="slide">
@@ -2005,7 +2665,7 @@ ul{padding-left:24px}li{margin:6px 0}
     <tr><td>자나요?</td><td>추궁처럼 들림</td><td>"아까 그거 어떻게 됐어요?"</td></tr>
     <tr><td>뭐해요?</td><td>매번 똑같고 영혼 없음</td><td>"오늘 그쪽 루틴 있어요?"</td></tr>
     <tr><td>바쁘세요?</td><td>거절할 핑계를 깔아줌</td><td>"토요일 2시 어때요?"</td></tr>
-    <tr><td>답장 좀요</td><td>매달리는 티가 정면으로</td><td>"이거 보면 답 줘요 ㅋㅋ"</td></tr>
+    <tr><td>답장 좀요</td><td>매달리는 티가 정면으로</td><td>"방금 이거 보다가 생각나서 ㅋㅋ"</td></tr>
     <tr><td>혹시 시간 되면…</td><td>자신 없음이 전해짐</td><td>"우리 금요일에 보자"</td></tr>
     <tr><td>진짜 예쁜 것 같아요</td><td>이른 외모 칭찬은 부담</td><td>"말투 특이하네요 ㅋㅋ"</td></tr>
   </table>
@@ -2045,17 +2705,54 @@ ul{padding-left:24px}li{margin:6px 0}
 </section>
 
 <section class="slide center">
+  <span class="tag" style="background:var(--purple)">실습 · 마지막</span>
+  <h2 class="head" style="margin-top:20px">오늘 밤, <b>딱 한 통</b>을 보냅니다</h2>
+  <div class="selfcheck">
+    <p class="sc-lbl">✍ 워크북에 지금 적기</p>
+    <div class="sc-item">타겟에게 오늘 밤~내일 정오 안에 보낼 한 줄</div>
+    <div class="sc-item">보내기 전 '첫 톡 체크리스트 ①'만 확인</div>
+    <div class="sc-item">일주일 뒤, 자가진단 After로 변화 체크</div>
+  </div>
+</section>
+
+<section class="slide center">
   <p class="serif divider-title">"이것만 따라 해도,<br>당신은 이미 초보가 아니다"</p>
   <p class="big muted" style="margin-top:20px">완벽하지 않아도 된다. 오늘 배운 걸 한 번 써보는 것부터.</p>
   <span class="tag" style="background:var(--purple);margin-top:28px">Q &amp; A</span>
 </section>
 
+<section class="slide center">
+  <p class="kicker" style="color:var(--purple)">마지막으로</p>
+  <h2 class="head">막히는 순간이, <b>다시 만날 타이밍</b>입니다</h2>
+  <p class="big muted">오늘 쓴 첫 톡 한 줄을 찍어 공유하거나, 진짜 막히면 언제든 다시 찾아오세요.</p>
+  <div class="box key" style="max-width:600px;margin:16px auto 0;text-align:center;border-left:none;background:var(--tint)">
+    <span class="lbl" style="color:var(--purple)">[ QR · 링크 자리 ]</span>
+    후기·후속 안내 채널 — 강사님이 실제 QR/링크로 교체
+  </div>
+</section>
+
 </div></div>
+<div class="progress"><div class="progress__bar" id="pbar"></div></div>
 <div class="nav"><span id="cur">1</span> / <span id="tot"></span></div>
 <div class="hint">← → 또는 클릭으로 이동</div>
 <script>
 const s=[...document.querySelectorAll('.slide')];let i=0;document.getElementById('tot').textContent=s.length;
-function show(n){s[i].classList.remove('active');i=Math.max(0,Math.min(s.length-1,n));s[i].classList.add('active');document.getElementById('cur').textContent=i+1}
+function show(n){s[i].classList.remove('active');i=Math.max(0,Math.min(s.length-1,n));s[i].classList.add('active');document.getElementById('cur').textContent=i+1;document.getElementById('pbar').style.width=((i+1)/s.length*100)+'%';if(s[i].querySelector&&s[i].querySelector('#pkScreen'))pkPlay();}
+function pkPlay(){
+  var scr=document.getElementById('pkScreen');if(!scr)return;
+  var els=['pk-wild','pk-me','pk-flash'].map(function(c){return scr.querySelector('.'+c);});
+  els.forEach(function(el){if(el)el.classList.remove('go');});
+  ['pkg0','pkg1','pkg2','pkg3','pkg4'].forEach(function(id){var d=document.getElementById(id);if(d)d.setAttribute('fill','#e5e5e5');});
+  var t1=document.getElementById('pkt1'),t2=document.getElementById('pkt2'),brk=document.getElementById('pkbrk'),cur=document.getElementById('pkcur'),arw=document.getElementById('pkarw');
+  t1.textContent='';t2.textContent='';brk.textContent='';cur.style.display='';cur.classList.add('blink');arw.classList.remove('on');
+  if(window.__pkT)window.__pkT.forEach(clearTimeout);window.__pkT=[];var T=window.__pkT;
+  void scr.offsetWidth;
+  els.forEach(function(el){if(el)el.classList.add('go');});
+  T.push(setTimeout(function(){var d=document.getElementById('pkg0');if(d)d.setAttribute('fill','#ff4d6d');},1750));
+  T.push(setTimeout(function(){var d=document.getElementById('pkg1');if(d)d.setAttribute('fill','#ff4d6d');},2050));
+  function ty(el,txt,done){var k=0;(function st(){if(k<=txt.length){el.textContent=txt.slice(0,k);k++;T.push(setTimeout(st,55));}else if(done)done();})();}
+  T.push(setTimeout(function(){ty(t1,'앗! 야생의 여자가 나타났다!',function(){brk.innerHTML='<br>';T.push(setTimeout(function(){ty(t2,'예뻐 보인다…',function(){cur.style.display='none';arw.classList.add('on');});},380));});},1750));
+}
 function fit(){const sc=Math.min(innerWidth/1280,innerHeight/720);document.getElementById('deck').style.transform='scale('+sc+')'}
 addEventListener('resize',fit);fit();show(0);
 addEventListener('keydown',e=>{if(['ArrowRight',' ','PageDown'].includes(e.key)){e.preventDefault();show(i+1)}if(['ArrowLeft','PageUp'].includes(e.key))show(i-1)});
